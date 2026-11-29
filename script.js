@@ -5,25 +5,22 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInters
 const glow=document.querySelector('.cursor-glow');window.addEventListener('pointermove',e=>{if(glow){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'}});
 const sections=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('.nav a')];window.addEventListener('scroll',()=>{let current='home';sections.forEach(s=>{if(scrollY>=s.offsetTop-180)current=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))},{passive:true});
 
-/* Reliable universal loader: never block access to the portfolio */
+/* Welcome gate: enter the portfolio only after the visitor taps the button. */
 (()=>{
  const loader=document.getElementById('site-loader');
- if(!loader)return;
- let finished=false;
- const finish=()=>{
-  if(finished)return;
-  finished=true;
+ const enter=document.getElementById('enterPortfolio');
+ if(!loader||!enter)return;
+ let entered=false;
+ const openPortfolio=()=>{
+  if(entered)return;
+  entered=true;
   loader.classList.add('is-launching');
   window.setTimeout(()=>{
    loader.classList.add('is-hidden');
    window.setTimeout(()=>loader.remove(),950);
   },850);
  };
- /* The script is loaded at the end of body; start the intro immediately.
-    Do not wait for every image/font/network request to finish. */
- window.setTimeout(finish,3200);
- window.setTimeout(finish,5200);
- window.addEventListener('pageshow',()=>window.setTimeout(finish,5200),{once:true});
+ enter.addEventListener('click',openPortfolio);
 })();
 
 /* Cinematic scroll engine: progress, subtle parallax, spatial depth and reveal */
