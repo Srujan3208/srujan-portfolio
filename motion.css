@@ -19,7 +19,7 @@ body{isolation:isolate;overflow-x:clip}
 .hero-left>*{animation:ms-rise .85s both cubic-bezier(.22,1,.36,1)}
 .hero-left>.eyebrow{animation-delay:.06s}.hero-left>h1{animation-delay:.16s}.hero-left>.roles{animation-delay:.26s}.hero-left>.hero-copy{animation-delay:.36s}.hero-left>.hero-buttons{animation-delay:.46s}.hero-left>.socials{animation-delay:.56s}
 .hero-art{perspective:1200px;transform-style:preserve-3d;animation:ms-art-in 1.2s .2s both cubic-bezier(.22,1,.36,1)}
-.portrait-wrap{transform-style:preserve-3d;transition:filter .4s;will-change:transform}
+.portrait-wrap{transform:translateX(-50%) rotateX(var(--portrait-tilt-x,0deg)) rotateY(var(--portrait-tilt-y,0deg));transform-style:preserve-3d;transition:filter .4s,transform .25s ease-out;will-change:transform}
 .portrait{transform:translateZ(28px);backface-visibility:hidden}
 .code-window,.focus-card{transform-style:preserve-3d;transition:translate .45s cubic-bezier(.22,1,.36,1),box-shadow .35s}
 .code-window{animation:ms-float 7s ease-in-out 1.4s infinite}
