@@ -55,10 +55,9 @@
   const hero=document.querySelector('.hero'),art=document.querySelector('.hero-art'),portrait=document.querySelector('.portrait-wrap');
   hero?.addEventListener('pointermove',e=>{
    const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-   if(art){art.style.setProperty('--tilt-y',(x*4).toFixed(2)+'deg');art.style.setProperty('--tilt-x',(-y*3).toFixed(2)+'deg')}
-   if(portrait){portrait.style.translate=(x*10).toFixed(1)+'px '+(y*8).toFixed(1)+'px'}
+   if(portrait){portrait.style.setProperty('--portrait-tilt-y',(x*5).toFixed(2)+'deg');portrait.style.setProperty('--portrait-tilt-x',(-y*4).toFixed(2)+'deg');portrait.style.translate=(x*10).toFixed(1)+'px '+(y*8).toFixed(1)+'px'}
   },{passive:true});
-  hero?.addEventListener('pointerleave',()=>{if(art){art.style.removeProperty('--tilt-x');art.style.removeProperty('--tilt-y')}if(portrait)portrait.style.translate=''}, {passive:true});
+  hero?.addEventListener('pointerleave',()=>{if(portrait){portrait.style.removeProperty('--portrait-tilt-x');portrait.style.removeProperty('--portrait-tilt-y');portrait.style.translate=''}}, {passive:true});
   document.querySelectorAll('.project,.cert-card,.certificate-card').forEach(card=>card.addEventListener('pointermove',e=>{
    const r=card.getBoundingClientRect();card.style.setProperty('--spot-x',(e.clientX-r.left)+'px');card.style.setProperty('--spot-y',(e.clientY-r.top)+'px');
   },{passive:true}));
