@@ -61,7 +61,8 @@ body.motion-menu-open{overflow:hidden}
 @media(max-width:760px){
  .topbar{height:66px}.topbar.is-compact{height:60px}
  .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;font-size:18px}
- .nav{display:none}
+ .nav{display:none!important}
+ .nav.open{display:none!important}
  .motion-menu-backdrop{display:block}
  .motion-menu-panel{gap:18px}
  .motion-menu-panel a{font-size:clamp(27px,8vw,38px)}
