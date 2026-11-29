@@ -1171,3 +1171,47 @@ body::after {
  #site-loader .welcome-space-video {display:none!important;}
  #site-loader .loader-inner {transition:none!important;animation:none!important;}
 }
+
+
+/* Gate the complete site until the visitor explicitly enters. */
+body.portfolio-locked {overflow:hidden!important;height:100vh!important;}
+body.portfolio-locked > .topbar,
+body.portfolio-locked > main,
+body.portfolio-locked > .motion-marquee,
+body.portfolio-locked > footer {visibility:hidden!important;pointer-events:none!important;}
+#site-loader {z-index:2147483000!important;}
+body.portfolio-entered {overflow-x:hidden;}
+
+/* Restore a visible, usable header and all navigation tabs on phones. */
+@media (max-width:980px) {
+  .topbar {
+    position:sticky!important;top:0!important;z-index:1000!important;
+    width:100%!important;height:auto!important;min-height:66px!important;
+    display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+    justify-content:space-between!important;gap:0 12px!important;
+    padding:10px 4.5% 8px!important;
+    background:rgba(4,8,20,.96)!important;
+    border-bottom:1px solid rgba(96,165,250,.24)!important;
+    backdrop-filter:blur(18px)!important;
+  }
+  .topbar .brand {flex:0 0 auto!important;}
+  .topbar .top-actions {margin-left:auto!important;}
+  .topbar .menu-btn {display:none!important;}
+  .topbar .nav {
+    display:flex!important;position:static!important;inset:auto!important;
+    order:3!important;flex:0 0 100%!important;width:100%!important;
+    height:auto!important;max-height:none!important;overflow-x:auto!important;
+    overflow-y:hidden!important;white-space:nowrap!important;
+    flex-direction:row!important;align-items:center!important;
+    gap:22px!important;padding:13px 2px 9px!important;margin:0!important;
+    background:transparent!important;border:0!important;
+    scrollbar-width:none!important;-webkit-overflow-scrolling:touch;
+  }
+  .topbar .nav::-webkit-scrollbar {display:none!important;}
+  .topbar .nav a {display:inline-flex!important;flex:0 0 auto!important;font-size:12px!important;}
+  .topbar .nav a.active:after {bottom:-7px!important;}
+}
+@media (min-width:981px) {
+  .topbar {z-index:1000!important;}
+  .topbar .nav {display:flex!important;}
+}
