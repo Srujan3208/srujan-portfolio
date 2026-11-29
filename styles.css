@@ -1110,3 +1110,64 @@ body::after {
 .projects,.skills{background:transparent!important}
 @media(max-width:760px){.enter-portfolio-btn{min-height:50px;padding:0 22px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.enter-portfolio-btn{transition:none}}
+
+
+/* FINAL WELCOME SCREEN FIX: full-viewport Earth/space video with visible entry action */
+#site-loader {
+ display:grid!important;position:fixed!important;inset:0!important;
+ width:100vw!important;height:100vh!important;height:100svh!important;
+ overflow:hidden!important;place-items:center!important;
+ background:#020611!important;isolation:isolate!important;
+}
+.welcome-space-video {
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ display:block!important;object-fit:cover!important;object-position:center center!important;
+ z-index:0!important;opacity:.9!important;pointer-events:none!important;
+}
+#site-loader::before {
+ content:"";position:absolute!important;inset:0!important;z-index:1!important;
+ background:linear-gradient(180deg,rgba(1,5,15,.26),rgba(1,5,15,.08) 38%,rgba(1,5,15,.68))!important;
+ opacity:1!important;pointer-events:none!important;
+}
+#site-loader .galaxy-universe,#site-loader .loader-cosmos {display:none!important;}
+#site-loader .loader-inner {
+ position:relative!important;inset:auto!important;left:auto!important;top:auto!important;
+ transform:none!important;z-index:3!important;width:min(92vw,560px)!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:18px!important;padding:30px 22px!important;
+ text-align:center!important;border:1px solid rgba(191,219,254,.16)!important;
+ border-radius:24px!important;background:linear-gradient(145deg,rgba(3,13,31,.52),rgba(10,12,35,.34))!important;
+ box-shadow:0 20px 80px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08)!important;
+ backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;
+}
+#site-loader .earth-stage {display:none!important;}
+#site-loader .loader-brand {display:flex!important;align-items:center!important;justify-content:center!important;margin:0 0 4px!important;}
+#site-loader .loader-label {
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#e0efff!important;font-size:clamp(11px,2.5vw,14px)!important;
+ line-height:1.5!important;letter-spacing:2.8px!important;text-align:center!important;
+ text-shadow:0 2px 18px #000!important;
+}
+#site-loader .enter-portfolio-btn {
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;z-index:4!important;min-height:56px!important;
+ padding:0 30px!important;margin-top:8px!important;border:1px solid rgba(191,219,254,.9)!important;
+ border-radius:999px!important;color:#fff!important;
+ background:linear-gradient(110deg,#164e9a,#4c1d95)!important;
+ box-shadow:0 0 28px rgba(59,130,246,.45),inset 0 0 20px rgba(255,255,255,.12)!important;
+ font:700 12px 'Space Grotesk',sans-serif!important;letter-spacing:1.8px!important;
+ cursor:pointer!important;pointer-events:auto!important;
+}
+#site-loader .loader-coordinates {display:block!important;opacity:.85!important;color:#dbeafe!important;font-size:8px!important;letter-spacing:1.2px!important;}
+@media(max-width:760px) {
+ #site-loader .loader-inner {width:88vw!important;gap:16px!important;padding:24px 16px!important;}
+ #site-loader .loader-brand {font-size:14px!important;}
+ #site-loader .loader-label {font-size:10px!important;letter-spacing:2px!important;}
+ #site-loader .enter-portfolio-btn {min-height:54px!important;padding:0 24px!important;font-size:11px!important;}
+ #site-loader .loader-coordinates {font-size:6px!important;letter-spacing:.7px!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+ #site-loader {display:grid!important;}
+ #site-loader .welcome-space-video {display:none!important;}
+ #site-loader .loader-inner {transition:none!important;animation:none!important;}
+}
