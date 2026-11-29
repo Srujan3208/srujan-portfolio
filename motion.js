@@ -23,7 +23,7 @@
  const closeButton=backdrop.querySelector('.motion-menu-close');
  let menuOpen=false;
  const setMenu=(open)=>{
-  menuOpen=open;backdrop.classList.toggle('is-open',open);
+  menuOpen=open;nav.classList.remove('open');backdrop.classList.toggle('is-open',open);
   backdrop.setAttribute('aria-hidden',String(!open));
   document.body.classList.toggle('motion-menu-open',open);
   menuButton?.setAttribute('aria-expanded',String(open));
