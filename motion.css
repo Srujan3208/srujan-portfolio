@@ -72,7 +72,7 @@ body.motion-menu-open{overflow:hidden}
  .portrait-wrap{height:370px;bottom:0}
  .code-window{left:-2%;top:12px;transform:scale(.78) rotate(-5deg);transform-origin:top left}
  .focus-card{right:-2%;bottom:12px;transform:scale(.82);transform-origin:bottom right}
- .stats{width:100%;margin-top:12px}
+ .stats{position:relative;bottom:auto;left:auto;transform:none;width:100%;margin-top:12px}
  .scroll-hint{display:none}
  .motion-marquee{padding:15px 0}
  .motion-marquee-track{gap:20px;animation-duration:26s}
