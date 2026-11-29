@@ -1309,3 +1309,69 @@ body.portfolio-entered {overflow-x:hidden;}
   .topbar .nav a {transition:none!important;}
   html {scroll-behavior:auto!important;}
 }
+
+
+/* Centered mobile header: balanced pill, centered brand row and centered tab rail */
+@media (max-width:980px) {
+  body.portfolio-entered {padding-top:126px!important;}
+  .topbar {
+    position:fixed!important;top:12px!important;left:50%!important;right:auto!important;
+    transform:translateX(-50%)!important;translate:none!important;
+    width:calc(100% - 28px)!important;max-width:760px!important;
+    height:104px!important;min-height:104px!important;
+    box-sizing:border-box!important;
+    display:grid!important;grid-template-columns:1fr auto 1fr!important;
+    grid-template-rows:38px 42px!important;align-content:center!important;
+    align-items:center!important;justify-content:stretch!important;
+    gap:6px 8px!important;padding:7px 13px!important;
+    border:1px solid rgba(167,139,250,.25)!important;border-radius:26px!important;
+    background:linear-gradient(145deg,rgba(9,13,29,.96),rgba(17,10,37,.94))!important;
+    box-shadow:0 14px 40px rgba(0,0,0,.4),0 0 24px rgba(124,58,237,.12),inset 0 1px rgba(255,255,255,.08)!important;
+    backdrop-filter:blur(24px) saturate(1.5)!important;-webkit-backdrop-filter:blur(24px) saturate(1.5)!important;
+    overflow:visible!important;z-index:10000!important;
+  }
+  .topbar .brand {
+    grid-column:2!important;grid-row:1!important;justify-self:center!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:8px!important;white-space:nowrap!important;font-size:15px!important;
+  }
+  .topbar .brand-mark {width:26px!important;height:28px!important;flex:0 0 26px!important;border-radius:8px!important;font-size:18px!important;}
+  .topbar .top-actions {
+    grid-column:3!important;grid-row:1!important;justify-self:end!important;
+    display:flex!important;align-items:center!important;gap:5px!important;margin:0!important;
+  }
+  .topbar .icon-btn {width:32px!important;height:32px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;}
+  .topbar .menu-btn {display:none!important;}
+  .topbar .nav {
+    grid-column:1 / -1!important;grid-row:2!important;justify-self:center!important;
+    display:flex!important;position:relative!important;inset:auto!important;
+    width:100%!important;height:40px!important;max-height:none!important;
+    flex-direction:row!important;align-items:center!important;justify-content:center!important;
+    gap:clamp(2px,1vw,8px)!important;padding:0!important;margin:0!important;
+    overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+    scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
+    scroll-snap-type:x proximity!important;background:transparent!important;border:0!important;
+  }
+  .topbar .nav::-webkit-scrollbar {display:none!important;}
+  .topbar .nav a {
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 auto!important;min-height:30px!important;padding:0 clamp(6px,1.6vw,11px)!important;
+    border:1px solid transparent!important;border-radius:999px!important;
+    color:#cbd5e1!important;font-size:clamp(8px,1.45vw,10px)!important;font-weight:600!important;
+    letter-spacing:0!important;scroll-snap-align:center!important;
+    transition:color .28s ease,background .28s ease,border-color .28s ease,box-shadow .28s ease,transform .28s ease!important;
+  }
+  .topbar .nav a.active {
+    color:#fff!important;background:linear-gradient(110deg,rgba(124,58,237,.42),rgba(59,130,246,.27))!important;
+    border-color:rgba(192,132,252,.48)!important;
+    box-shadow:0 0 15px rgba(124,58,237,.2),inset 0 1px rgba(255,255,255,.1)!important;
+  }
+  .topbar.is-compact {height:100px!important;min-height:100px!important;}
+  html {scroll-behavior:smooth!important;scroll-padding-top:136px!important;}
+  main section[id] {scroll-margin-top:136px!important;}
+}
+@media (max-width:390px) {
+  .topbar {width:calc(100% - 18px)!important;padding-inline:7px!important;}
+  .topbar .nav {justify-content:flex-start!important;gap:2px!important;}
+  .topbar .nav a {padding-inline:6px!important;font-size:8px!important;}
+}
