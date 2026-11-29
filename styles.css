@@ -1080,3 +1080,76 @@ body.is-scrolling .topbar { background:rgba(7,7,17,.92); border-bottom-color:rgb
 /* Reliable inline Generative AI mark — no external image dependency */
 .cert-icon.genai-learning-mark {color:#d6b4ff;background:linear-gradient(145deg,#2b1746,#171124);border-color:#684294;box-shadow:inset 0 0 18px rgba(192,132,252,.14),0 0 18px rgba(147,51,234,.12);}
 .cert-icon.genai-learning-mark svg {display:block;width:27px;height:27px;filter:drop-shadow(0 0 5px rgba(192,132,252,.55));}
+
+
+/* HERO OPENING — cinematic deep-space atmosphere without changing the approved layout */
+.hero {
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 72% 34%,rgba(34,101,190,.22),transparent 34%),
+    radial-gradient(ellipse at 24% 72%,rgba(92,42,164,.18),transparent 38%),
+    radial-gradient(ellipse at 52% 105%,rgba(16,91,150,.16),transparent 42%),
+    linear-gradient(145deg,#020611 0%,#050b1c 48%,#080719 100%) !important;
+}
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:-18%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 28% 35%,rgba(30,103,190,.18),transparent 25%),
+    radial-gradient(ellipse at 73% 27%,rgba(112,55,184,.16),transparent 27%),
+    radial-gradient(ellipse at 62% 78%,rgba(24,93,158,.15),transparent 30%),
+    radial-gradient(ellipse at 12% 82%,rgba(84,45,153,.12),transparent 26%);
+  filter:blur(24px);
+  opacity:.9;
+  animation:hero-nebula-drift 28s ease-in-out infinite alternate;
+}
+.hero::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.62;
+  background-image:
+    radial-gradient(1px 1px at 7% 13%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 17% 68%,#cfe5ff 98%,transparent),
+    radial-gradient(2px 2px at 29% 27%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 38% 83%,#c4b5fd 98%,transparent),
+    radial-gradient(1px 1px at 49% 16%,#dbeafe 98%,transparent),
+    radial-gradient(2px 2px at 61% 57%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 72% 11%,#bfdbfe 98%,transparent),
+    radial-gradient(1px 1px at 84% 73%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 94% 38%,#c4b5fd 98%,transparent);
+  background-size:100% 100%;
+  animation:hero-star-drift 42s linear infinite alternate;
+}
+.hero-grid {z-index:1!important;opacity:.58;}
+.hero-left,.hero-art,.stats,.scroll-hint {position:relative;z-index:3!important;}
+.hero .cinematic-webgl,.hero .motion-starfield {z-index:1!important;pointer-events:none;}
+@keyframes hero-nebula-drift {
+  from {transform:translate3d(-1.5%,1%,0) scale(.98) rotate(-2deg);}
+  to {transform:translate3d(1.5%,-1%,0) scale(1.08) rotate(2deg);}
+}
+@keyframes hero-star-drift {
+  from {transform:translate3d(0,0,0);opacity:.42;}
+  to {transform:translate3d(-1%,1.5%,0);opacity:.78;}
+}
+
+/* Loader safety net: if a script or GPU effect fails, reveal the portfolio anyway. */
+#site-loader {
+  animation:portfolio-loader-failsafe .7s ease 6.5s forwards;
+}
+@keyframes portfolio-loader-failsafe {
+  to {opacity:0;visibility:hidden;pointer-events:none;}
+}
+@media(max-width:760px) {
+  .hero::before {opacity:.72;filter:blur(30px);}
+  .hero::after {opacity:.5;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero::before,.hero::after {animation:none!important;}
+  #site-loader {animation:portfolio-loader-failsafe .01s linear .01s forwards!important;}
+}
