@@ -17,6 +17,8 @@ const sections=[...document.querySelectorAll('main section[id]')],links=[...docu
   loader.classList.add('is-launching');
   window.setTimeout(()=>{
    loader.classList.add('is-hidden');
+   document.body.classList.remove('portfolio-locked');
+   document.body.classList.add('portfolio-entered');
    window.setTimeout(()=>loader.remove(),950);
   },850);
  };
