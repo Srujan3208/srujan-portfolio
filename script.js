@@ -1,5 +1,24 @@
 const menu=document.querySelector('#menuBtn'),nav=document.querySelector('.nav');menu?.addEventListener('click',()=>nav.classList.toggle('open'));nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-document.querySelector('#themeToggle')?.addEventListener('click',()=>document.documentElement.classList.toggle('light'));
+/* Persistent, accessible light/dark theme toggle */
+const themeButton=document.querySelector('#themeToggle');
+const applyTheme=mode=>{
+ const light=mode==='light';
+ document.documentElement.classList.toggle('light',light);
+ if(themeButton){
+  themeButton.textContent=light?'☀':'☾';
+  themeButton.setAttribute('aria-pressed',String(light));
+  themeButton.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+  themeButton.title=light?'Switch to dark mode':'Switch to light mode';
+ }
+};
+let savedTheme='dark';
+try{savedTheme=localStorage.getItem('srujan-theme')||'dark'}catch(e){}
+applyTheme(savedTheme);
+themeButton?.addEventListener('click',()=>{
+ const next=document.documentElement.classList.contains('light')?'dark':'light';
+ applyTheme(next);
+ try{localStorage.setItem('srujan-theme',next)}catch(e){}
+});
 document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cat=btn.dataset.filter;document.querySelectorAll('.skill-grid>div').forEach(card=>card.classList.toggle('hide',cat!=='all'&&card.dataset.cat!==cat))}));
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');reveal.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.section,.project,.timeline article,.stats').forEach(el=>{el.classList.add('reveal');reveal.observe(el)});
 const glow=document.querySelector('.cursor-glow');window.addEventListener('pointermove',e=>{if(glow){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'}});
