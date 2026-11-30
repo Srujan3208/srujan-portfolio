@@ -37,7 +37,7 @@
    return;
   }
   if(header.parentElement!==document.body)document.body.appendChild(header);
-  const fixed={position:'fixed',top:'0px',left:'0px',right:'0px',bottom:'auto',transform:'none',translate:'none',zIndex:'2147483647',visibility:'visible',opacity:'1'};
+  const fixed={position:'fixed',top:'0px',left:'0px',right:'0px',bottom:'auto',zIndex:'2147483647',visibility:'visible',opacity:'1'};
   Object.entries(fixed).forEach(([key,value])=>header.style.setProperty(key.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),value,'important'));
  };
  const onScroll=()=>{
