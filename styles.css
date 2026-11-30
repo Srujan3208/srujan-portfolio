@@ -1959,3 +1959,21 @@ body.portfolio-entered {overflow-x:hidden;}
   header.topbar .top-actions {width:28px!important;flex-basis:28px!important;}
   header.topbar .icon-btn {width:26px!important;height:26px!important;min-width:26px!important;}
 }
+
+
+/* Entry gate: no site navigation over the Earth welcome screen */
+body.portfolio-locked header.topbar {
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+  transform:translateY(-115%)!important;
+}
+body.portfolio-entered header.topbar {
+  visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  animation:portfolioHeaderSlideIn .72s cubic-bezier(.2,.8,.2,1) both!important;
+}
+@keyframes portfolioHeaderSlideIn {
+  from {transform:translateY(-115%);opacity:0}
+  to {transform:translateY(0);opacity:1}
+}
+@media (prefers-reduced-motion:reduce) {
+  body.portfolio-entered header.topbar {animation:none!important;transform:none!important}
+}
