@@ -1582,3 +1582,44 @@ body.portfolio-entered {overflow-x:hidden;}
 @media (prefers-reduced-motion:reduce) {
   .topbar .nav a {transition:none!important;}
 }
+
+
+/* Definitive mobile nav reset: explicitly place all eight links in a 4x2 grid */
+@media screen and (max-width:980px) {
+  header.topbar, header.topbar.is-compact {
+    height:138px!important;min-height:138px!important;max-height:138px!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:38px 76px!important;
+  }
+  header.topbar nav.nav {
+    display:grid!important;
+    grid-column:1 / -1!important;grid-row:2!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(34px,1fr))!important;
+    grid-auto-flow:row!important;grid-auto-columns:auto!important;
+    grid-auto-rows:auto!important;
+    width:100%!important;height:76px!important;max-height:76px!important;
+    overflow:visible!important;justify-content:stretch!important;align-content:stretch!important;
+    align-items:stretch!important;justify-items:stretch!important;
+    gap:4px!important;padding:0!important;margin:0!important;
+    flex:none!important;white-space:normal!important;
+  }
+  header.topbar nav.nav > a,
+  header.topbar nav.nav > a.active {
+    display:flex!important;position:relative!important;
+    grid-column:auto!important;grid-row:auto!important;grid-area:auto!important;
+    place-self:stretch!important;align-self:stretch!important;justify-self:stretch!important;
+    width:auto!important;min-width:0!important;max-width:none!important;
+    height:auto!important;min-height:32px!important;max-height:none!important;
+    margin:0!important;padding:3px 2px!important;
+    font-size:10px!important;line-height:1.1!important;
+    white-space:normal!important;text-align:center!important;
+    border-radius:999px!important;overflow:visible!important;
+  }
+  header.topbar nav.nav > a.active:after {bottom:-2px!important;}
+  html {scroll-padding-top:164px!important;}
+  main section[id] {scroll-margin-top:164px!important;}
+}
+@media screen and (max-width:360px) {
+  header.topbar nav.nav > a {font-size:9px!important;padding-inline:1px!important;}
+}
