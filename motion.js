@@ -31,6 +31,11 @@
  /* Keep the navigation pinned to the viewport on every section.
     Reassert positioning inline so compact-state styles cannot detach it. */
  const pinHeader=()=>{
+  if(!document.body.classList.contains('portfolio-entered')){
+   header.style.setProperty('visibility','hidden','important');
+   header.style.setProperty('opacity','0','important');
+   return;
+  }
   if(header.parentElement!==document.body)document.body.appendChild(header);
   const fixed={position:'fixed',top:'0px',left:'0px',right:'0px',bottom:'auto',transform:'none',translate:'none',zIndex:'2147483647',visibility:'visible',opacity:'1'};
   Object.entries(fixed).forEach(([key,value])=>header.style.setProperty(key.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),value,'important'));
