@@ -1504,3 +1504,81 @@ body.portfolio-entered {overflow-x:hidden;}
   header.topbar nav.nav {gap:5px!important;}
   header.topbar nav.nav a {padding-inline:11px!important;font-size:11px!important;}
 }
+
+
+/* Final: persistent, centered mobile navigation visible throughout every section */
+@media (max-width:980px) {
+  body.portfolio-entered {padding-top:154px!important;}
+  .topbar,
+  .topbar.is-compact {
+    position:fixed!important;display:grid!important;
+    top:max(8px,env(safe-area-inset-top,8px))!important;
+    left:50%!important;right:auto!important;bottom:auto!important;
+    transform:translate3d(-50%,0,0)!important;
+    width:calc(100% - 16px)!important;max-width:760px!important;
+    height:138px!important;min-height:138px!important;max-height:138px!important;
+    grid-template-columns:1fr auto!important;
+    grid-template-rows:38px 76px!important;
+    align-content:center!important;align-items:center!important;
+    gap:5px 8px!important;padding:8px 10px!important;
+    margin:0!important;box-sizing:border-box!important;
+    border:1px solid rgba(167,139,250,.32)!important;border-radius:22px!important;
+    background:rgba(7,10,25,.97)!important;
+    box-shadow:0 12px 34px rgba(0,0,0,.42),0 0 22px rgba(124,58,237,.15)!important;
+    backdrop-filter:blur(24px) saturate(1.45)!important;
+    -webkit-backdrop-filter:blur(24px) saturate(1.45)!important;
+    overflow:visible!important;z-index:2147483000!important;
+  }
+  .topbar .brand {
+    grid-column:1!important;grid-row:1!important;
+    justify-self:start!important;align-self:center!important;
+    display:flex!important;align-items:center!important;gap:8px!important;
+    font-size:16px!important;line-height:1!important;
+  }
+  .topbar .brand-mark {width:29px!important;height:29px!important;flex:0 0 29px!important;}
+  .topbar .top-actions {
+    grid-column:2!important;grid-row:1!important;
+    justify-self:end!important;align-self:center!important;
+    display:flex!important;align-items:center!important;gap:7px!important;margin:0!important;
+  }
+  .topbar .icon-btn {width:34px!important;height:34px!important;}
+  .topbar .menu-btn {display:none!important;}
+  .topbar .nav {
+    grid-column:1 / -1!important;grid-row:2!important;
+    display:grid!important;position:relative!important;inset:auto!important;
+    width:100%!important;height:76px!important;max-height:76px!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(32px,1fr))!important;
+    align-items:center!important;justify-items:stretch!important;
+    justify-content:stretch!important;align-content:center!important;
+    gap:4px!important;margin:0!important;padding:0!important;
+    overflow:visible!important;white-space:normal!important;
+    background:transparent!important;border:0!important;
+  }
+  .topbar .nav a {
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;min-width:0!important;min-height:31px!important;height:100%!important;
+    padding:3px 2px!important;margin:0!important;
+    border:1px solid transparent!important;border-radius:999px!important;
+    color:#d4d4e5!important;font-size:clamp(8px,2.5vw,10px)!important;
+    line-height:1.1!important;font-weight:600!important;letter-spacing:0!important;
+    text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;
+    transition:background .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease!important;
+  }
+  .topbar .nav a.active {
+    color:#fff!important;
+    background:linear-gradient(110deg,rgba(124,58,237,.42),rgba(59,130,246,.27))!important;
+    border-color:rgba(192,132,252,.48)!important;
+    box-shadow:0 0 14px rgba(124,58,237,.2),inset 0 1px rgba(255,255,255,.1)!important;
+  }
+  .topbar.is-compact {height:138px!important;min-height:138px!important;max-height:138px!important;}
+  html {scroll-padding-top:164px!important;}
+  main section[id] {scroll-margin-top:164px!important;}
+}
+@media (max-width:360px) {
+  .topbar,.topbar.is-compact {width:calc(100% - 12px)!important;padding-inline:7px!important;}
+  .topbar .nav a {font-size:8px!important;padding-inline:1px!important;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .topbar .nav a {transition:none!important;}
+}
