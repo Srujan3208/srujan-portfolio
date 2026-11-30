@@ -28,7 +28,15 @@
   if(e.key==='Escape'&&menuOpen)setMenu(false);
   if(e.key==='Tab'&&menuOpen){const f=[closeButton,...panelLinks],first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
  });
+ /* Keep the navigation pinned to the viewport on every section.
+    Reassert positioning inline so compact-state styles cannot detach it. */
+ const pinHeader=()=>{
+  if(header.parentElement!==document.body)document.body.appendChild(header);
+  const fixed={position:'fixed',top:'0px',left:'0px',right:'0px',bottom:'auto',transform:'none',translate:'none',zIndex:'2147483647',visibility:'visible',opacity:'1'};
+  Object.entries(fixed).forEach(([key,value])=>header.style.setProperty(key.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),value,'important'));
+ };
  const onScroll=()=>{
+  pinHeader();
   const y=window.scrollY||0;header.classList.toggle('is-compact',y>28);
   const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
   document.documentElement.style.setProperty('--motion-progress',String(Math.min(1,y/max)));
