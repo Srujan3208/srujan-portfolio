@@ -42,12 +42,45 @@
   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('motion-visible');revealObserver.unobserve(entry.target)}}),{threshold:.1,rootMargin:'0px 0px -4% 0px'});
   document.querySelectorAll('.section').forEach(el=>revealObserver.observe(el));groups.forEach(el=>revealObserver.observe(el));
  }else revealAll();
- const activeObserver=('IntersectionObserver' in window)?new IntersectionObserver(entries=>{
-  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;
-  const id=visible.target.id;navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
-  panelLinks.forEach(a=>{if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
- },{rootMargin:'-25% 0px -60% 0px',threshold:[0,.15,.35,.6]}):null;
- sections.forEach(s=>activeObserver?.observe(s));
+ /* Reliable section navigation: click-to-scroll + one active-tab controller. */
+ const setActive=id=>{
+  navLinks.forEach(a=>{
+   const active=a.getAttribute('href')==='#'+id;
+   a.classList.toggle('active',active);
+   if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+  });
+  panelLinks.forEach(a=>{
+   if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+  });
+ };
+ const getSections=()=>navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ navLinks.forEach(link=>link.addEventListener('click',event=>{
+  const target=document.querySelector(link.getAttribute('href'));
+  if(!target)return;
+  event.preventDefault();
+  const mobile=window.innerWidth<=980;
+  const offset=header.getBoundingClientRect().height+(mobile?28:24);
+  const top=window.scrollY+target.getBoundingClientRect().top-offset;
+  setActive(target.id);
+  window.history.replaceState(null,'','#'+target.id);
+  window.scrollTo({top:Math.max(0,top),behavior:reduce?'auto':'smooth'});
+ }));
+ let scrollTick=false;
+ const updateActive=()=>{
+  scrollTick=false;
+  const sections=getSections();
+  if(!sections.length)return;
+  const marker=header.getBoundingClientRect().bottom+32;
+  let current=sections[0];
+  sections.forEach(section=>{if(section.getBoundingClientRect().top<=marker)current=section;});
+  if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)current=sections[sections.length-1];
+  setActive(current.id);
+ };
+ window.addEventListener('scroll',()=>{
+  if(scrollTick)return;scrollTick=true;requestAnimationFrame(updateActive);
+ },{passive:true});
+ window.addEventListener('resize',updateActive,{passive:true});
+ updateActive();
  /* Reveal motion is opt-in only after observers exist. A failsafe reveals everything if an observer stalls. */
  requestAnimationFrame(()=>document.documentElement.classList.add('motion-ready'));
  window.setTimeout(revealAll,1600);
