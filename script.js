@@ -430,3 +430,22 @@ const sections=[...document.querySelectorAll('main section[id]')],links=[...docu
  const observer=new ResizeObserver(resize);observer.observe(host);resize();if(!reduce)raf=requestAnimationFrame(draw);
  window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);observer.disconnect()},{once:true});
 })();
+
+/* Cinematic starfield + pointer parallax */
+(function(){
+ const canvas=document.getElementById('cosmicStars'),hero=document.querySelector('.hero'),art=document.querySelector('.hero-art');
+ if(!canvas||!hero)return;
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let width=0,height=0,stars=[],raf=0,px=0,py=0,last=0;
+ function resize(){const r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);width=r.width;height=r.height;canvas.width=width*d;canvas.height=height*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.round(width*height/6500)},()=>({x:Math.random()*width,y:Math.random()*height,z:.25+Math.random()*.75,r:.3+Math.random()*1.3,p:Math.random()*6.28,s:.08+Math.random()*.3}))}
+ function frame(now){if(now-last<28){raf=requestAnimationFrame(frame);return}last=now;ctx.clearRect(0,0,width,height);const t=now*.001;
+  for(const s of stars){if(!reduced)s.y-=s.s*s.z;if(s.y<0)s.y=height;const tw=reduced?.65:(.45+.55*Math.sin(t*1.8+s.p));ctx.beginPath();ctx.arc(s.x+px*s.z*.012,s.y,s.r,0,Math.PI*2);ctx.fillStyle='rgba(206,224,255,'+(tw*s.z)+')';ctx.fill()}
+  if(!reduced&&Math.sin(t*.22)>.998){const x=(t*180)%width,y=(t*93)%(height*.65);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-55,y+28);ctx.strokeStyle='rgba(130,210,255,.5)';ctx.lineWidth=1.2;ctx.stroke()}
+  if(!reduced)raf=requestAnimationFrame(frame)
+ }
+ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();px=(e.clientX-r.left-r.width/2)/r.width*2;py=(e.clientY-r.top-r.height/2)/r.height*2;if(art&&!reduced)art.style.transform='rotateY('+(px*3)+'deg) rotateX('+(-py*2)+'deg)'},{passive:true});
+ hero.addEventListener('pointerleave',()=>{px=0;py=0;if(art)art.style.transform=''});
+ const observer=new ResizeObserver(resize);observer.observe(hero);resize();if(!reduced)raf=requestAnimationFrame(frame);else frame(0);
+ window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);observer.disconnect()},{once:true});
+})();
