@@ -411,3 +411,22 @@ const sections=[...document.querySelectorAll('main section[id]')],links=[...docu
   });
  }
 })();
+
+/* Cosmic Odyssey workflow signal animation */
+(function(){
+ const canvas=document.getElementById('workflowCanvas');
+ if(!canvas)return;
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ const host=canvas.parentElement;let w=0,h=0,raf=0,t=0;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function resize(){const r=host.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw(0)}
+ function draw(time){t=time*.001;ctx.clearRect(0,0,w,h);
+  const pts=[{x:w*.2,y:h*.25},{x:w*.76,y:h*.52},{x:w*.28,y:h*.82}];
+  ctx.lineWidth=1.2;ctx.setLineDash([4,8]);ctx.strokeStyle='rgba(75,112,255,.55)';
+  ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);ctx.bezierCurveTo(w*.48,h*.16,w*.48,h*.45,pts[1].x,pts[1].y);ctx.moveTo(pts[1].x,pts[1].y);ctx.bezierCurveTo(w*.65,h*.76,w*.46,h*.88,pts[2].x,pts[2].y);ctx.stroke();ctx.setLineDash([]);
+  pts.forEach((p,i)=>{const pulse=reduce?0:Math.sin(t*1.6-i)*3;ctx.beginPath();ctx.arc(p.x,p.y,3+pulse*.2,0,Math.PI*2);ctx.fillStyle=i===1?'#35fee4':'#526aff';ctx.shadowBlur=18;ctx.shadowColor=i===1?'#35fee4':'#283bff';ctx.fill();ctx.shadowBlur=0});
+  if(!reduce)raf=requestAnimationFrame(draw);
+ }
+ const observer=new ResizeObserver(resize);observer.observe(host);resize();if(!reduce)raf=requestAnimationFrame(draw);
+ window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);observer.disconnect()},{once:true});
+})();
