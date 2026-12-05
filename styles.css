@@ -1175,10 +1175,12 @@ body::after {
 
 /* Gate the complete site until the visitor explicitly enters. */
 body.portfolio-locked {overflow:hidden!important;height:100vh!important;}
+/* Keep the real portfolio content in the rendered document for search crawlers.
+   The full-screen welcome loader remains above it for visitors until Enter is clicked. */
 body.portfolio-locked > .topbar,
 body.portfolio-locked > main,
 body.portfolio-locked > .motion-marquee,
-body.portfolio-locked > footer {visibility:hidden!important;pointer-events:none!important;}
+body.portfolio-locked > footer {visibility:visible!important;pointer-events:none!important;}
 #site-loader {z-index:2147483000!important;}
 body.portfolio-entered {overflow-x:hidden;}
 
