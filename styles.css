@@ -2164,3 +2164,17 @@ body:not(.portfolio-locked) main,body:not(.portfolio-locked) footer{background:#
 .projects,.skills,.certifications,.certificates,.recognition{background:linear-gradient(180deg,#050606,#080b08)!important}
 .section,.contact{background-color:#050606!important}
 @media(prefers-reduced-motion:reduce){#site-loader::before{animation:none!important}}
+
+
+/* Mobile hero spacing correction: bring content directly under the navigation */
+@media(max-width:760px){
+ #home.hero{min-height:0!important;height:auto!important;padding:26px 6% 34px!important;align-content:start!important;justify-content:flex-start!important}
+ #home .hero-left{margin:0!important;padding:0!important;transform:none!important}
+ #home .eyebrow{margin-top:0!important}
+ #home .hero-art{margin-top:20px!important}
+}
+/* Resume CTA — consistent with the Midnight / Lime / Gold palette */
+.button-resume{display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:12px 17px;border:1px solid rgba(212,175,55,.48);border-radius:12px;background:linear-gradient(135deg,rgba(212,175,55,.13),rgba(200,255,0,.07));color:#F5F3EF!important;font-weight:700;text-decoration:none;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.button-resume span{font-size:10px;letter-spacing:.08em;color:#D4AF37}
+.button-resume:hover{transform:translateY(-2px);border-color:#C8FF00;box-shadow:0 8px 28px rgba(200,255,0,.12)}
+@media(max-width:760px){.button-resume{width:max-content;max-width:100%;font-size:13px}}
