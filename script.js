@@ -42,8 +42,7 @@ const glow=document.querySelector('.cursor-glow');window.addEventListener('point
   },850);
  };
  enter.addEventListener('click',openPortfolio);
- /* Auto-enter so the page content is immediately available to visitors and crawlers. */
- window.setTimeout(openPortfolio,500);
+
 })();
 
 /* Cinematic scroll engine: progress, subtle parallax, spatial depth and reveal */
