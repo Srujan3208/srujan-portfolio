@@ -2347,3 +2347,27 @@ body.portfolio-entered{width:100%!important;max-width:100vw!important;overflow-x
  #home>.stats{grid-area:stats!important;width:100%!important;margin-top:2px!important}
  #home .scroll-hint{grid-area:hint!important;margin-top:4px!important}
 }
+
+
+/* FINAL DESKTOP ALIGNMENT: centered navigation and compact first-screen hero */
+@media (min-width: 1101px) {
+ .topbar{position:sticky!important;top:0!important;width:100%!important;height:76px!important;min-height:76px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:0 clamp(24px,4.5vw,72px)!important;gap:20px!important;overflow:visible!important}
+ .topbar .brand{flex:0 0 auto!important;position:relative!important;z-index:2!important}
+ .topbar .nav{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;width:max-content!important;max-width:calc(100% - 300px)!important;min-width:0!important;gap:clamp(13px,1.55vw,23px)!important;margin:0!important;padding:0!important;white-space:nowrap!important}
+ .topbar .nav a{font-size:clamp(10px,.78vw,12px)!important;white-space:nowrap!important}
+ .topbar .top-actions{flex:0 0 auto!important;margin-left:auto!important;position:relative!important;z-index:2!important}
+ #home.hero{width:100%!important;min-height:0!important;height:auto!important;padding:26px clamp(32px,6vw,90px) 92px!important;margin:0!important;display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;align-items:center!important;align-content:center!important;column-gap:clamp(20px,3vw,48px)!important;row-gap:0!important;overflow:hidden!important}
+ #home .hero-left{width:100%!important;max-width:610px!important;min-width:0!important;margin:0!important;align-self:center!important}
+ #home .hero-left .eyebrow{margin:0 0 10px!important}
+ #home .hero-left h1{font-size:clamp(72px,7vw,106px)!important;line-height:.94!important;margin:10px 0 15px!important}
+ #home .hero-left .hero-copy{margin:18px 0!important;line-height:1.65!important}
+ #home .hero-art{width:100%!important;height:500px!important;min-height:500px!important;max-height:500px!important;margin:0!important;overflow:visible!important}
+ #home .hero-art .portrait-wrap{height:465px!important;bottom:0!important}
+ #home>.stats{bottom:40px!important}
+ #home .scroll-hint{bottom:10px!important}
+}
+@media (min-width:761px) and (max-width:1100px){
+ .topbar{display:flex!important;justify-content:space-between!important;padding-inline:22px!important}
+ .topbar .nav{position:static!important;transform:none!important;width:auto!important;max-width:none!important;gap:clamp(9px,1.4vw,16px)!important}
+ #home.hero{min-height:0!important;height:auto!important;padding:24px 4% 82px!important;align-items:center!important}
+}
