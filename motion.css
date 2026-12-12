@@ -121,11 +121,11 @@ header.topbar .menu-btn{display:none!important}
  #home>.stats{bottom:25px!important}#home .scroll-hint{bottom:7px!important}
 }
 @media screen and (max-width:760px),screen and (max-device-width:760px){
- header.topbar,header.topbar.is-compact{height:62px!important;min-height:62px!important;padding:0 16px!important;grid-template-columns:minmax(0,1fr) 44px!important;grid-template-rows:62px!important;gap:8px!important}
+ header.topbar,header.topbar.is-compact{height:62px!important;min-height:62px!important;padding:0 16px!important;grid-template-columns:minmax(0,1fr) 82px!important;grid-template-rows:62px!important;gap:8px!important}
  header.topbar .brand{grid-column:1!important;grid-row:1!important;font-size:16px!important}
  header.topbar .brand-mark{width:29px!important;height:29px!important;flex-basis:29px!important}
  header.topbar nav.nav{display:none!important}
- header.topbar .top-actions{grid-column:2!important;grid-row:1!important}
+ header.topbar .top-actions{grid-column:2!important;grid-row:1!important;gap:8px!important}
  header.topbar .icon-btn{width:36px!important;height:36px!important}
  header.topbar .menu-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:36px!important;height:36px!important;padding:0!important;border:1px solid rgba(200,255,0,.4)!important;border-radius:10px!important;background:#111511!important;color:#F5F3EF!important;font-size:19px!important}
  .motion-menu-backdrop{position:fixed!important;inset:0!important;z-index:2147483600!important}
