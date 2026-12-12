@@ -2371,3 +2371,132 @@ body.portfolio-entered{width:100%!important;max-width:100vw!important;overflow-x
  .topbar .nav{position:static!important;transform:none!important;width:auto!important;max-width:none!important;gap:clamp(9px,1.4vw,16px)!important}
  #home.hero{min-height:0!important;height:auto!important;padding:24px 4% 82px!important;align-items:center!important}
 }
+
+
+/* === DEFINITIVE HEADER + FIRST-VIEWPORT LAYOUT FIX ===
+   Use a real three-column header grid. Avoid absolute centering that can
+   push navigation outside the viewport on laptop-sized screens. */
+@media screen and (min-width: 761px) {
+  html, body { width:100% !important; max-width:100% !important; overflow-x:clip !important; }
+  header.topbar, header.topbar.is-compact {
+    box-sizing:border-box !important;
+    position:sticky !important; position:-webkit-sticky !important;
+    inset-block-start:0 !important; inset-inline:0 !important;
+    transform:none !important; translate:none !important;
+    width:100% !important; max-width:100% !important; min-width:0 !important;
+    height:78px !important; min-height:78px !important;
+    margin:0 !important; padding:0 clamp(22px,4.2vw,64px) !important;
+    display:grid !important;
+    grid-template-columns:minmax(145px,1fr) minmax(0,auto) minmax(48px,1fr) !important;
+    grid-template-rows:1fr !important;
+    align-items:center !important; justify-content:stretch !important;
+    column-gap:clamp(14px,2vw,30px) !important;
+    overflow:visible !important;
+    background:rgba(5,7,10,.97) !important;
+    border:0 !important;
+    border-bottom:1px solid rgba(200,255,0,.28) !important;
+    border-radius:0 !important;
+    box-shadow:0 8px 28px rgba(0,0,0,.34) !important;
+    backdrop-filter:blur(18px) !important;
+    z-index:10000 !important;
+  }
+  header.topbar .brand {
+    grid-column:1 !important; justify-self:start !important;
+    min-width:0 !important; white-space:nowrap !important;
+    color:#fff !important; font-size:19px !important;
+    opacity:1 !important; visibility:visible !important;
+  }
+  header.topbar nav.nav {
+    grid-column:2 !important; grid-row:1 !important;
+    position:static !important; inset:auto !important;
+    transform:none !important; translate:none !important;
+    display:flex !important; flex-flow:row nowrap !important;
+    align-items:center !important; justify-content:center !important;
+    width:max-content !important; max-width:100% !important; min-width:0 !important;
+    margin:0 !important; padding:0 !important;
+    gap:clamp(13px,1.45vw,22px) !important;
+    overflow:visible !important; white-space:nowrap !important;
+    opacity:1 !important; visibility:visible !important;
+  }
+  header.topbar nav.nav>a {
+    display:inline-flex !important; align-items:center !important;
+    flex:0 0 auto !important; white-space:nowrap !important;
+    color:#e8e9ed !important; opacity:1 !important; visibility:visible !important;
+    font-size:clamp(10px,.78vw,12px) !important;
+    line-height:1 !important; padding:12px 0 !important;
+    text-shadow:0 1px 5px rgba(0,0,0,.8) !important;
+  }
+  header.topbar nav.nav>a:hover,
+  header.topbar nav.nav>a.active { color:#d7ff32 !important; }
+  header.topbar nav.nav>a.active:after {
+    bottom:0 !important; height:2px !important;
+    background:#c8ff00 !important; box-shadow:0 0 10px rgba(200,255,0,.55) !important;
+  }
+  header.topbar .top-actions {
+    grid-column:3 !important; justify-self:end !important;
+    display:flex !important; align-items:center !important;
+    min-width:0 !important; margin:0 !important; position:static !important;
+    opacity:1 !important; visibility:visible !important;
+  }
+  header.topbar .icon-btn {
+    width:38px !important; height:38px !important;
+    display:grid !important; place-items:center !important;
+    color:#f7f7f7 !important; background:#171b20 !important;
+    border:1px solid rgba(200,255,0,.35) !important;
+  }
+  header.topbar .menu-btn { display:none !important; }
+
+  #home.hero {
+    box-sizing:border-box !important;
+    display:grid !important;
+    grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    grid-template-areas:"intro art" !important;
+    align-items:center !important; align-content:center !important;
+    justify-content:stretch !important;
+    width:100% !important; max-width:100% !important;
+    height:auto !important; min-height:calc(100svh - 78px) !important;
+    margin:0 !important;
+    padding:clamp(28px,4vh,48px) clamp(30px,6vw,88px) 92px !important;
+    gap:0 clamp(20px,3vw,46px) !important;
+    overflow:hidden !important;
+  }
+  #home .hero-left {
+    grid-area:intro !important; align-self:center !important;
+    width:100% !important; max-width:620px !important; min-width:0 !important;
+    margin:0 !important; padding:0 !important; transform:none !important;
+  }
+  #home .hero-left .eyebrow { margin:0 0 10px !important; }
+  #home .hero-left h1 {
+    margin:8px 0 14px !important;
+    font-size:clamp(64px,7vw,104px) !important;
+    line-height:.96 !important; letter-spacing:-.055em !important;
+  }
+  #home .hero-left .roles { margin:0 0 12px !important; }
+  #home .hero-left .hero-copy { margin:12px 0 18px !important; line-height:1.65 !important; }
+  #home .hero-art {
+    grid-area:art !important; align-self:center !important;
+    width:100% !important; min-width:0 !important;
+    height:min(66vh,570px) !important; min-height:420px !important;
+    max-height:570px !important; margin:0 !important;
+    position:relative !important; left:auto !important; right:auto !important;
+    transform:none !important; overflow:visible !important;
+  }
+  #home .hero-art .portrait-wrap {
+    height:min(62vh,500px) !important; max-height:500px !important;
+    bottom:0 !important;
+  }
+  #home>.stats { bottom:28px !important; }
+  #home .scroll-hint { bottom:8px !important; }
+}
+@media screen and (min-width:761px) and (max-width:1100px) {
+  header.topbar,header.topbar.is-compact {
+    padding-inline:16px !important; column-gap:10px !important;
+    grid-template-columns:minmax(105px,1fr) minmax(0,auto) 42px !important;
+  }
+  header.topbar .brand {font-size:15px !important;gap:6px!important}
+  header.topbar .brand-mark {width:26px!important;height:28px!important}
+  header.topbar nav.nav {gap:9px!important}
+  header.topbar nav.nav>a {font-size:9px!important}
+  #home.hero {padding-inline:4% !important;column-gap:12px!important}
+}
