@@ -2141,3 +2141,26 @@ header.topbar,main,footer,.noise,.cursor-glow{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){
  body:before,body:after{animation:none!important;transform:none!important}
 }
+
+
+/* FINAL BEHAVIOUR: universe is ONLY the welcome / Enter My Portfolio screen */
+body:before,body:after{display:none!important;content:none!important;animation:none!important}
+html,body{background:#050606!important}
+main,footer,.topbar{position:relative;z-index:1}
+#site-loader{display:grid!important;position:fixed!important;inset:0!important;z-index:100000!important;overflow:hidden!important;isolation:isolate!important;background:radial-gradient(ellipse at 50% 48%,#10233a 0%,#08111e 34%,#03060d 76%,#020307 100%)!important}
+#site-loader::before{content:""!important;display:block!important;position:absolute!important;inset:-24%!important;z-index:0!important;pointer-events:none!important;background:radial-gradient(ellipse at 50% 52%,rgba(45,111,174,.28),transparent 38%),radial-gradient(ellipse at 25% 35%,rgba(54,92,146,.18),transparent 36%),repeating-radial-gradient(ellipse at center,transparent 0 70px,rgba(145,190,225,.045) 71px,transparent 73px)!important;animation:welcomeNebula 70s linear infinite alternate!important}
+#site-loader .galaxy-universe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;display:block!important;pointer-events:none!important}
+#site-loader .loader-cosmos{position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;opacity:.65!important}
+#site-loader .loader-inner{position:relative!important;z-index:3!important}
+#site-loader .earth-stage{z-index:2!important}
+#site-loader .loader-brand,#site-loader .loader-label,#site-loader .loader-coordinates{color:#e8f1fb!important}
+#site-loader .enter-portfolio-btn{border-color:rgba(200,255,0,.5)!important;background:linear-gradient(110deg,#a9d900,#C8FF00)!important;color:#050606!important;box-shadow:0 0 28px rgba(200,255,0,.16)!important}
+#site-loader .enter-portfolio-btn:hover{box-shadow:0 0 40px rgba(200,255,0,.28)!important}
+#site-loader.is-launching{pointer-events:none}
+@keyframes welcomeNebula{0%{transform:rotate(-4deg) scale(1)}100%{transform:rotate(5deg) scale(1.08)}}
+/* The portfolio itself keeps its regular Midnight / Frost / Lime / Gold styling — no galaxy layer. */
+body:not(.portfolio-locked) main,body:not(.portfolio-locked) footer{background:#050606}
+.hero{background:#050606!important}
+.projects,.skills,.certifications,.certificates,.recognition{background:linear-gradient(180deg,#050606,#080b08)!important}
+.section,.contact{background-color:#050606!important}
+@media(prefers-reduced-motion:reduce){#site-loader::before{animation:none!important}}
