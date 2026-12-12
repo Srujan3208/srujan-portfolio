@@ -24,7 +24,7 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInters
 const glow=document.querySelector('.cursor-glow');window.addEventListener('pointermove',e=>{if(glow){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'}});
 /* Active section navigation is managed centrally in motion.js. */
 
-/* Welcome gate: enter the portfolio only after the visitor taps the button. */
+/* Welcome gate: the visitor explicitly enters, then the complete portfolio is revealed. */
 (()=>{
  const loader=document.getElementById('site-loader');
  const enter=document.getElementById('enterPortfolio');
@@ -33,18 +33,32 @@ const glow=document.querySelector('.cursor-glow');window.addEventListener('point
  const openPortfolio=()=>{
   if(entered)return;
   entered=true;
+  enter.disabled=true;
+  enter.setAttribute('aria-busy','true');
   loader.classList.add('is-launching');
   window.setTimeout(()=>{
    loader.classList.add('is-hidden');
+   loader.setAttribute('aria-hidden','true');
    document.body.classList.remove('portfolio-locked');
    document.body.classList.add('portfolio-entered');
+   /* Never leave sections, cards or stats invisible after the intro transition.
+      Keep the page scrollable; all sections are present and can be explored. */
+   document.querySelectorAll('.reveal').forEach(el=>el.classList.add('revealed'));
+   document.querySelectorAll('.section,.project,.timeline article,.stats').forEach(el=>{
+    el.classList.add('revealed');
+    el.style.opacity='1';
+    el.style.visibility='visible';
+  });
+   window.scrollTo({top:0,behavior:'instant'});
    window.setTimeout(()=>loader.remove(),950);
   },850);
  };
  enter.addEventListener('click',openPortfolio);
-
+ enter.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openPortfolio();}
+ });
 })();
-
+ 
 /* Cinematic scroll engine: progress, subtle parallax, spatial depth and reveal */
 (()=> {
   const root=document.documentElement;
