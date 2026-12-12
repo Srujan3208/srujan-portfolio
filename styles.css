@@ -2074,3 +2074,17 @@ body:before{background:radial-gradient(ellipse at 72% 20%,rgba(200,255,0,.055),t
 .cube{border-color:#D4AF37!important;box-shadow:0 0 35px rgba(212,175,55,.12)!important}.cube span{color:#C8FF00!important}
 footer{background:#050606!important;color:#aaa9a1!important}footer i{color:#D4AF37!important}
 a:focus-visible,button:focus-visible{outline:2px solid #C8FF00!important}
+
+/* REALISTIC UNIVERSE BACKDROP — photographic nebula with slow cosmic motion */
+html{background:#050606}
+body{position:relative;isolation:isolate;background:#050606!important}
+body:before{content:"";position:fixed;inset:-3%;z-index:-2;pointer-events:none;background-image:linear-gradient(180deg,rgba(5,6,6,.38),rgba(5,6,6,.52) 45%,rgba(5,6,6,.76)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2400&q=85");background-position:center,center 42%;background-size:cover,cover;background-repeat:no-repeat;transform:scale(1.02);animation:universeDrift 85s ease-in-out infinite alternate;will-change:transform}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.52;mix-blend-mode:screen;background-image:radial-gradient(1px 1px at 8% 18%,rgba(245,243,239,.95) 50%,transparent 100%),radial-gradient(1px 1px at 21% 72%,rgba(200,255,0,.8) 50%,transparent 100%),radial-gradient(2px 2px at 44% 32%,rgba(245,243,239,.8) 50%,transparent 100%),radial-gradient(1px 1px at 67% 81%,rgba(212,175,55,.9) 50%,transparent 100%),radial-gradient(1px 1px at 82% 24%,rgba(245,243,239,.8) 50%,transparent 100%),radial-gradient(2px 2px at 92% 61%,rgba(200,255,0,.65) 50%,transparent 100%);background-size:100% 100%;animation:starTwinkle 7s ease-in-out infinite alternate}
+@keyframes universeDrift{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.13) translate3d(-1.2%,.7%,0)}}
+@keyframes starTwinkle{0%{opacity:.24}50%{opacity:.58}100%{opacity:.34}}
+.hero,.section,.projects,.skills,.certifications,.certificates,.recognition,.experience,.contact{background-color:transparent!important}
+.projects,.skills,.certifications,.certificates,.recognition{background-image:linear-gradient(180deg,rgba(5,6,6,.30),rgba(5,6,6,.42))!important}
+.topbar{background:rgba(5,6,6,.72)!important;backdrop-filter:blur(18px)}
+.project,.project.featured,.skill-grid>div,.recognition-grid>div,.cert-card,.certificate-card,.timeline article>div:last-child,.contact-panel{backdrop-filter:blur(16px);background:linear-gradient(145deg,rgba(16,19,16,.88),rgba(5,8,6,.84))!important}
+.hero{background:linear-gradient(90deg,rgba(5,6,6,.54),rgba(5,6,6,.08) 65%,rgba(5,6,6,.26))!important}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}}
