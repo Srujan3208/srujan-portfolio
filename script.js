@@ -1,4 +1,4 @@
-const menu=document.querySelector('#menuBtn'),nav=document.querySelector('.nav');menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+/* Mobile navigation is controlled only by motion.js to avoid competing menu states. */
 /* Persistent, accessible light/dark theme toggle */
 const themeButton=document.querySelector('#themeToggle');
 const applyTheme=mode=>{
