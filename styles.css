@@ -2043,3 +2043,34 @@ body:before{background:radial-gradient(ellipse at 72% 20%,rgba(200,255,0,.075),t
 footer{color:#aaa99f}
 a:focus-visible,button:focus-visible{outline:2px solid #C8FF00}
 @media(prefers-reduced-motion:no-preference){.button-primary{transition:transform .25s,box-shadow .25s}}
+
+/* Palette harmonization: Midnight Black / Frost White / Neon Lime / Royal Gold */
+:root{--bg:#050606;--panel:#101310;--panel2:#171b13;--text:#F5F3EF;--muted:#aaa9a1;--purple:#C8FF00;--purple2:#a9d900;--border:rgba(200,255,0,.20);--glow:0 0 38px rgba(200,255,0,.10)}
+html,body{background:#050606;color:#F5F3EF}
+body:before{background:radial-gradient(ellipse at 72% 20%,rgba(200,255,0,.055),transparent 42%),radial-gradient(ellipse at 0% 80%,rgba(212,175,55,.045),transparent 34%)}
+.topbar{background:rgba(5,6,6,.92)}
+.hero-grid{background-image:linear-gradient(rgba(200,255,0,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,0,.025) 1px,transparent 1px)}
+.section,.hero{border-color:rgba(200,255,0,.10)}
+.projects,.skills,.certifications,.certificates,.recognition{background:linear-gradient(180deg,#050606,#080b08)!important}
+.project,.project.featured,.skill-grid>div,.recognition-grid>div,.cert-card,.certificate-card,.timeline article>div:last-child{background:linear-gradient(145deg,#111511,#090c09)!important;border:1px solid rgba(200,255,0,.19)!important;box-shadow:inset 0 1px 0 rgba(245,243,239,.025)}
+.project.featured{background:linear-gradient(145deg,#171912,#0b0e09)!important;border-color:rgba(212,175,55,.42)!important}
+.project:hover,.skill-grid>div:hover,.cert-card:hover,.certificate-card:hover,.recognition-grid>div:hover{border-color:rgba(200,255,0,.55)!important;box-shadow:0 16px 42px rgba(200,255,0,.075)!important}
+.project-type,.project-number,.certificate-type,.cert-status,.timeline time,.card-label,.eyebrow,.section-head>span,.section-kicker{color:#D4AF37!important}
+.project-icon,.skill-grid b,.recognition-grid h3,.project-links a,.text-link{color:#C8FF00!important}
+.project h3,.recognition-grid h3,.cert-card h3,.certificate-card h3,.timeline h3{color:#F5F3EF!important}
+.project p,.recognition-grid p,.cert-card p,.certificate-card p,.timeline p{color:#aaa9a1!important}
+.chips span,.cert-tags span,.certificate-tags span{color:#DAD8CF!important;background:rgba(245,243,239,.035)!important;border:1px solid rgba(212,175,55,.24)!important}
+.project-glow{background:radial-gradient(circle,rgba(200,255,0,.09),transparent 70%)!important}
+.filter{background:#101310!important;color:#c7c6bc!important;border-color:rgba(200,255,0,.2)!important}
+.filter.active{background:#C8FF00!important;color:#050606!important;border-color:#C8FF00!important;box-shadow:0 0 18px rgba(200,255,0,.16)!important}
+.contact-panel{background:linear-gradient(130deg,#121611,#080a08)!important;border:1px solid rgba(212,175,55,.28)!important}
+.contact-links a,.contact-links div{background:#101310!important;color:#F5F3EF!important;border-color:rgba(200,255,0,.2)!important}
+.contact-links a>span,.contact-links b{color:#C8FF00!important}.contact-links small{color:#D4AF37!important}.contact-links strong{color:#F5F3EF!important}
+.contact-orb{border-color:rgba(212,175,55,.35)!important;box-shadow:0 0 70px rgba(212,175,55,.08)!important}
+.button-outline,.button-ghost{background:#101310!important;color:#F5F3EF!important;border-color:rgba(212,175,55,.3)!important}
+.button-outline:hover,.button-ghost:hover{background:#171b13!important;border-color:#C8FF00!important}
+.about-visual{background:radial-gradient(circle at 50% 40%,rgba(200,255,0,.10),#101310)!important}
+.about-tags span,.orbit-tag{background:#101310!important;color:#F5F3EF!important;border-color:rgba(212,175,55,.25)!important}
+.cube{border-color:#D4AF37!important;box-shadow:0 0 35px rgba(212,175,55,.12)!important}.cube span{color:#C8FF00!important}
+footer{background:#050606!important;color:#aaa9a1!important}footer i{color:#D4AF37!important}
+a:focus-visible,button:focus-visible{outline:2px solid #C8FF00!important}
