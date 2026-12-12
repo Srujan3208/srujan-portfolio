@@ -84,3 +84,19 @@ body.motion-menu-open{overflow:hidden}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .section .section-head,.motion-stagger>*{opacity:1!important;transform:none!important;filter:none!important}
 }
+
+/* Midnight Black / Frost White / Neon Lime / Royal Gold motion accents */
+#motion-progress{background:linear-gradient(90deg,#C8FF00,#D4AF37,#F5F3EF)}
+.topbar.is-compact{background:rgba(5,6,6,.94);border-color:rgba(200,255,0,.24)}
+.nav a::before{background:linear-gradient(90deg,#C8FF00,#D4AF37)}
+.menu-btn:hover{background:#171916;border-color:#C8FF00}
+.hero-cinema-scrim{background:linear-gradient(90deg,rgba(5,6,6,.96) 0%,rgba(5,6,6,.72) 40%,rgba(5,6,6,.22) 75%,rgba(5,6,6,.68) 100%),linear-gradient(0deg,#050606 0%,transparent 48%,rgba(5,6,6,.38) 100%)}
+.motion-marquee{background:#070908;border-bottom-color:rgba(200,255,0,.15)}
+.motion-marquee-track i{color:#D4AF37}
+.project::after,.cert-card::after,.certificate-card::after{background:radial-gradient(340px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(200,255,0,.13),transparent 58%)}
+a:focus-visible,button:focus-visible{outline-color:#C8FF00}
+.motion-menu-backdrop{background:rgba(5,6,6,.94)}
+.motion-menu-panel::before{background:radial-gradient(circle,rgba(200,255,0,.10),transparent 68%)}
+.motion-menu-panel a:hover,.motion-menu-panel a[aria-current="location"]{color:#C8FF00;text-shadow:0 0 24px rgba(200,255,0,.28)}
+.motion-menu-close{border-color:rgba(200,255,0,.45);background:#111411;color:#F5F3EF}
+.motion-skip-intro{border-color:rgba(200,255,0,.4);background:rgba(16,18,16,.82);color:#F5F3EF}
