@@ -1,4 +1,4 @@
-const menu=document.querySelector('#menuBtn'),nav=document.querySelector('.nav');menu?.addEventListener('click',()=>nav.classList.toggle('open'));nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const menu=document.querySelector('#menuBtn'),nav=document.querySelector('.nav');menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 /* Persistent, accessible light/dark theme toggle */
 const themeButton=document.querySelector('#themeToggle');
 const applyTheme=mode=>{
@@ -49,7 +49,7 @@ const glow=document.querySelector('.cursor-glow');window.addEventListener('point
     el.style.opacity='1';
     el.style.visibility='visible';
   });
-   window.scrollTo({top:0,behavior:'instant'});
+   window.scrollTo({left:0,top:0,behavior:'instant'});
    window.setTimeout(()=>loader.remove(),950);
   },850);
  };
