@@ -2178,3 +2178,48 @@ body:not(.portfolio-locked) main,body:not(.portfolio-locked) footer{background:#
 .button-resume span{font-size:10px;letter-spacing:.08em;color:#D4AF37}
 .button-resume:hover{transform:translateY(-2px);border-color:#C8FF00;box-shadow:0 8px 28px rgba(200,255,0,.12)}
 @media(max-width:760px){.button-resume{width:max-content;max-width:100%;font-size:13px}}
+
+
+/* ENTRY GATE: prevent the page behind the welcome screen from scrolling */
+html:has(body.portfolio-locked),
+html:has(body.portfolio-locked) body,
+body.portfolio-locked{
+ height:100%!important;
+ min-height:100%!important;
+ overflow:hidden!important;
+ overscroll-behavior:none!important;
+}
+body.portfolio-locked{
+ position:fixed!important;
+ inset:0!important;
+ width:100%!important;
+ touch-action:none!important;
+}
+body.portfolio-locked #site-loader{
+ position:fixed!important;
+ inset:0!important;
+ width:100vw!important;
+ height:100vh!important;
+ height:100dvh!important;
+ overflow:hidden!important;
+ touch-action:manipulation!important;
+}
+body.portfolio-locked main,
+body.portfolio-locked header,
+body.portfolio-locked footer{
+ pointer-events:none!important;
+}
+body.portfolio-entered{
+ position:relative!important;
+ inset:auto!important;
+ width:auto!important;
+ height:auto!important;
+ min-height:100%!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ touch-action:pan-y!important;
+}
+html:has(body.portfolio-entered){height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
+body.portfolio-entered main,
+body.portfolio-entered header,
+body.portfolio-entered footer{pointer-events:auto!important}
