@@ -3066,3 +3066,22 @@ html body #about .about-grid > .about-visual .about-photo {
   html.android-mobile-layout body.portfolio-entered #home .scroll-hint,
   body.portfolio-entered #home .scroll-hint {display:none!important;}
 }
+
+
+/* Lift the Current Focus / project panel to the same upper visual row as the code panel.
+   Keep both information cards above the portrait's shoulders instead of behind the torso. */
+@media screen and (min-width:601px) and (max-width:980px) {
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .code-window,
+  body.portfolio-entered #home .hero-art .code-window {
+    top:2%!important;
+    bottom:auto!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .focus-card,
+  body.portfolio-entered #home .hero-art .focus-card {
+    top:2%!important;
+    bottom:auto!important;
+    right:-2%!important;
+    left:auto!important;
+    z-index:3!important;
+  }
+}
