@@ -2561,3 +2561,60 @@ body.portfolio-entered{width:100%!important;max-width:100vw!important;overflow-x
   #home .focus-card {right:-3%;top:145px;transform:scale(.62);}
   #home .stats {margin-top:0;}
 }
+
+
+/* HOTFIX: enforce requested portrait-left / content-right hero above every legacy rule */
+@media screen and (min-width: 320px) {
+  #home.hero {
+    display:grid!important;
+    grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr)!important;
+    grid-template-areas:"art intro" "stats stats"!important;
+    grid-template-rows:auto auto!important;
+    align-items:center!important;
+    align-content:center!important;
+    gap:12px!important;
+    height:auto!important;
+    min-height:0!important;
+    padding:clamp(20px,4vw,58px) clamp(10px,4vw,58px) 64px!important;
+    overflow:hidden!important;
+  }
+  #home .hero-art {grid-area:art!important;width:100%!important;height:clamp(260px,52vw,520px)!important;min-height:260px!important;max-height:520px!important;margin:0!important;align-self:center!important;position:relative!important;transform:none!important;overflow:visible!important;}
+  #home .hero-left {grid-area:intro!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;align-self:center!important;text-align:left!important;transform:none!important;}
+  #home .hero-left h1 {font-size:clamp(30px,7vw,92px)!important;line-height:.98!important;letter-spacing:-.045em!important;margin:10px 0!important;}
+  #home .hero-left .eyebrow {font-size:clamp(7px,1.2vw,11px)!important;letter-spacing:1px!important;}
+  #home .hero-left .roles {font-size:clamp(8px,1.3vw,13px)!important;gap:6px!important;flex-wrap:wrap!important;}
+  #home .hero-left .hero-copy {font-size:clamp(9px,1.45vw,14px)!important;line-height:1.6!important;margin:10px 0 14px!important;}
+  #home .hero-left .hero-buttons {display:flex!important;flex-wrap:wrap!important;gap:7px!important;}
+  #home .hero-left .button {font-size:clamp(8px,1.2vw,12px)!important;padding:9px 10px!important;}
+  #home .hero-left .socials {margin-top:10px!important;gap:6px!important;}
+  #home .hero-left .socials a {width:27px!important;height:27px!important;}
+  #home .hero-art .portrait-wrap {width:min(100%,390px)!important;height:92%!important;max-height:500px!important;left:50%!important;bottom:0!important;z-index:5!important;}
+  #home .hero-art .globe {width:100%!important;height:auto!important;aspect-ratio:1!important;left:50%!important;top:5%!important;}
+  #home .hero-art .code-window {left:-2%!important;top:8%!important;width:55%!important;z-index:2!important;transform:scale(.72)!important;transform-origin:top left!important;}
+  #home .hero-art .focus-card {right:-2%!important;top:48%!important;width:55%!important;z-index:2!important;transform:scale(.72)!important;transform-origin:top right!important;}
+  #home>.stats {grid-area:stats!important;position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;width:100%!important;margin:8px auto 0!important;}
+  #home .scroll-hint {display:none!important;}
+}
+@media screen and (max-width:430px) {
+  header.topbar,header.topbar.is-compact {height:58px!important;min-height:58px!important;padding:0 7px!important;display:flex!important;gap:6px!important;overflow:hidden!important;}
+  header.topbar .brand {font-size:12px!important;gap:4px!important;flex:0 0 auto!important;}
+  header.topbar .brand-mark {width:22px!important;height:24px!important;font-size:14px!important;}
+  header.topbar nav.nav {position:static!important;display:flex!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important;transform:none!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;flex-flow:row nowrap!important;gap:clamp(7px,2vw,11px)!important;padding:0 2px!important;scrollbar-width:none!important;}
+  header.topbar nav.nav::-webkit-scrollbar {display:none!important;}
+  header.topbar nav.nav>a {display:inline-flex!important;flex:0 0 auto!important;font-size:8px!important;padding:8px 0!important;}
+  header.topbar .top-actions {flex:0 0 auto!important;margin:0!important;}
+  header.topbar .icon-btn {width:25px!important;height:25px!important;padding:3px!important;}
+  #home.hero {grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;grid-template-areas:"art intro" "stats stats"!important;gap:7px!important;padding:24px 9px 48px!important;}
+  #home .hero-art {height:260px!important;min-height:260px!important;max-height:260px!important;}
+  #home .hero-art .portrait-wrap {height:245px!important;width:112%!important;}
+  #home .hero-art .code-window,#home .hero-art .focus-card {display:none!important;}
+  #home .hero-left h1 {font-size:clamp(29px,9vw,38px)!important;letter-spacing:-1.8px!important;}
+  #home .hero-left .eyebrow {font-size:7px!important;}
+  #home .hero-left .roles {font-size:8px!important;gap:4px!important;}
+  #home .hero-left .hero-copy {font-size:9px!important;line-height:1.5!important;margin:8px 0!important;}
+  #home .hero-left .button {font-size:8px!important;padding:7px 8px!important;}
+  #home .hero-left .socials a {width:24px!important;height:24px!important;}
+  #home>.stats {grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:8px 2px!important;}
+  #home>.stats strong {font-size:14px!important;}
+  #home>.stats small {font-size:7px!important;}
+}
