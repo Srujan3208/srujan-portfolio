@@ -642,3 +642,6 @@ html.android-mobile-layout #home .hero-left{
   #home .hero-left h1 { font-size:clamp(27px,7.5vw,33px)!important; }
   #home .hero-left .hero-copy { font-size:7.5px!important; }
 }
+
+/* Exact edge-to-edge handoff: hero begins at the bottom edge of the 54px mobile header. */
+@media (max-width:760px){#home.hero{padding-top:54px!important;}}
