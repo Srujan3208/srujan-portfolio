@@ -42,5 +42,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/about-srujan.html",
+      "destination": "/srujan/",
+      "permanent": true
+    }
   ]
 }
