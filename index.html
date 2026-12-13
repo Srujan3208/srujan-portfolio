@@ -342,13 +342,14 @@ html body.portfolio-entered>main{
  height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overscroll-behavior:initial!important;
 }
 </style><style id="hero-portrait-and-stats-lift-v1">
-/* Final desktop spacing adjustment requested: lift portrait and stats strip together. */
+/* Desktop hero composition: lift portrait and stats bar within the hero. */
 @media (min-width:981px){
- html body.portfolio-entered #home.hero .hero-art>.portrait-wrap{
-  transform:translate(-50%,-22px)!important;
+ #home.hero .hero-art>.portrait-wrap{
+  bottom:22px!important;
+  transform:translate(-50%,-58px)!important;
  }
- html body.portfolio-entered #home.hero>.stats{
-  bottom:76px!important;
+ #home.hero>.stats{
+  bottom:112px!important;
  }
 }
 </style></body></html>
