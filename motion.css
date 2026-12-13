@@ -3785,3 +3785,38 @@ html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
   from { transform:translate(-50%,-50%) rotate(12deg); }
   to { transform:translate(-50%,-50%) rotate(-348deg); }
 }
+
+
+/* TRUE 3D CIRCULAR ORBIT — make the rings revolve around the portrait, not merely spin flat. */
+html body.portfolio-entered #home.hero .hero-art {
+  perspective:1100px!important;
+  transform-style:preserve-3d!important;
+}
+html body.portfolio-entered #home.hero .hero-art > .orbit,
+html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+  transform-style:preserve-3d!important;
+  backface-visibility:visible!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  will-change:transform!important;
+}
+html body.portfolio-entered #home.hero .hero-art > .orbit {
+  animation:hero-orbit-3d 18s linear infinite!important;
+}
+html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+  animation:hero-orbit-3d-reverse 24s linear infinite!important;
+}
+@keyframes hero-orbit-3d {
+  from { transform:translate(-50%,-50%) rotateX(66deg) rotateZ(0deg); }
+  to { transform:translate(-50%,-50%) rotateX(66deg) rotateZ(360deg); }
+}
+@keyframes hero-orbit-3d-reverse {
+  from { transform:translate(-50%,-50%) rotateX(58deg) rotateZ(0deg); }
+  to { transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-360deg); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body.portfolio-entered #home.hero .hero-art > .orbit,
+  html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+    animation:none!important;
+  }
+}
