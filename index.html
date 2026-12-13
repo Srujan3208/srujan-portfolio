@@ -190,7 +190,37 @@ html body>footer.site-footer .footer-top{
  html body>footer.site-footer .footer-social a{flex-basis:22px!important;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important}
  html body>footer.site-footer .footer-copyright{font-size:7px!important}
  html body>footer.site-footer .footer-top{flex-basis:22px!important;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important}
-}</style></head><body class="portfolio-locked">
+}</style>
+<style id="desktop-universe-background-fix">
+/* Keep the NASA nebula on the loader's own background layer. The former
+   negative-z-index pseudo-element was painted behind the loader's opaque
+   background, hiding the image on desktop. */
+#site-loader{
+  background-color:#02040b!important;
+  background-image:linear-gradient(180deg,rgba(2,5,15,.38),rgba(2,5,15,.62)),url("https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014866/RosetteNebula_WISE_desktop.png")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  isolation:isolate!important;
+}
+#site-loader:before{
+  z-index:0!important;
+  background-image:radial-gradient(ellipse at 28% 28%,rgba(49,111,255,.16),transparent 48%),radial-gradient(ellipse at 72% 72%,rgba(145,74,220,.14),transparent 52%)!important;
+}
+#site-loader:after{
+  z-index:1!important;
+  background:radial-gradient(ellipse at 50% 50%,rgba(2,8,24,.04),rgba(1,3,10,.38) 82%)!important;
+  background-image:radial-gradient(ellipse at 50% 50%,rgba(2,8,24,.04),rgba(1,3,10,.38) 82%)!important;
+}
+#site-loader .universe-backdrop{z-index:2!important}
+#site-loader .loader-inner{z-index:3!important}
+@media(max-width:760px){
+  #site-loader{
+    background-image:linear-gradient(180deg,rgba(2,5,15,.38),rgba(2,5,15,.58)),url("https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014866/RosetteNebula_WISE_mobile.png")!important;
+  }
+}
+</style>
+</head><body class="portfolio-locked">
 <div id="site-loader" role="dialog" aria-modal="true" aria-label="Welcome to Srujan's portfolio">
 <div class="universe-backdrop" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="loader-inner"><div class="loader-mark">S</div><span class="loader-label">WELCOME TO MY UNIVERSE</span><h1>Ideas become <em>reality.</em></h1><p>AI · Engineering · Creative Technology</p><button id="enterPortfolio" class="enter-portfolio" type="button">Enter my portfolio <span>↗</span></button><span class="loader-hint">A SPACE BUILT TO CREATE</span></div></div><div class="noise"></div><div class="cursor-glow"></div>
