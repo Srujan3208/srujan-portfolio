@@ -444,3 +444,20 @@ const glow=document.querySelector('.cursor-glow');window.addEventListener('point
   });
  }
 })();
+
+
+/* Create a genuinely rotating 3D ring surface inside each fixed orbit anchor.
+   Keeping the animated surface as a child avoids legacy !important transforms
+   on the anchor from cancelling the animation. */
+(()=>{
+ const art=document.querySelector('#home .hero-art');
+ if(!art)return;
+ art.style.perspective='1000px';
+ art.querySelectorAll(':scope > .orbit').forEach((orbit,index)=>{
+  if(orbit.querySelector(':scope > .orbit-rotor'))return;
+  const rotor=document.createElement('span');
+  rotor.className='orbit-rotor '+(index===0?'orbit-rotor-a':'orbit-rotor-b');
+  rotor.setAttribute('aria-hidden','true');
+  orbit.appendChild(rotor);
+ });
+})();
