@@ -224,3 +224,67 @@ html.android-mobile-layout #home.hero{
 html.android-mobile-layout #home .hero-left{
  margin-top:0!important;padding-top:0!important;align-self:flex-start!important;
 }
+
+
+/* TABLET / LARGE-PHONE COMPOSITION — match the supplied reference screenshots.
+   Keep the full horizontal navigation and two-column hero from 601px upward.
+   True narrow phones (600px and below) retain the stacked layout. */
+@media screen and (min-width:601px) and (max-width:900px){
+ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+ header.topbar,header.topbar.is-compact{
+  position:sticky!important;top:0!important;left:auto!important;right:auto!important;
+  width:100%!important;height:78px!important;min-height:78px!important;max-height:78px!important;
+  box-sizing:border-box!important;margin:0!important;padding:8px 18px!important;
+  display:grid!important;grid-template-columns:112px minmax(0,1fr) 32px!important;
+  grid-template-rows:1fr!important;align-items:center!important;gap:10px!important;
+  transform:none!important;translate:none!important;border-radius:0!important;
+  background:rgba(5,6,6,.97)!important;border-bottom:1px solid rgba(200,255,0,.22)!important;
+  overflow:visible!important;z-index:10000!important;
+ }
+ header.topbar .brand{grid-column:1!important;grid-row:1!important;display:flex!important;min-width:0!important;white-space:nowrap!important;font-size:15px!important;gap:6px!important}
+ header.topbar .brand-mark{width:27px!important;height:27px!important;flex:0 0 27px!important}
+ header.topbar nav.nav{
+  grid-column:2!important;grid-row:1!important;position:static!important;inset:auto!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  justify-content:space-between!important;align-items:center!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  gap:clamp(5px,1.1vw,10px)!important;padding:0!important;margin:0!important;
+  transform:none!important;overflow:visible!important;visibility:visible!important;opacity:1!important;
+ }
+ header.topbar nav.nav>a{display:inline-flex!important;flex:0 1 auto!important;min-width:0!important;white-space:nowrap!important;font-size:clamp(8px,1.25vw,10px)!important;line-height:1!important;padding:10px 0!important}
+ header.topbar .top-actions{grid-column:3!important;grid-row:1!important;display:flex!important;justify-content:flex-end!important;min-width:0!important}
+ header.topbar .icon-btn{width:30px!important;height:30px!important}
+ header.topbar .menu-btn{display:none!important}
+ #home.hero{
+  display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+  grid-template-areas:"intro art" "stats stats" "hint hint"!important;
+  grid-template-rows:auto min-content min-content!important;
+  align-items:center!important;align-content:center!important;justify-content:stretch!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:clamp(72px,13vh,130px) 4.2% 32px!important;
+  gap:14px 12px!important;overflow:hidden!important;
+ }
+ #home .hero-left{grid-area:intro!important;display:block!important;align-self:center!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important}
+ #home .hero-left .eyebrow{font-size:9px!important;letter-spacing:1.2px!important;margin:0 0 8px!important}
+ #home .hero-left h1{font-size:clamp(48px,8vw,70px)!important;line-height:.98!important;letter-spacing:-.055em!important;margin:8px 0 12px!important}
+ #home .hero-left .roles{display:flex!important;flex-wrap:wrap!important;gap:7px!important;font-size:10px!important;margin:0 0 12px!important}
+ #home .hero-left .hero-copy{font-size:clamp(11px,1.7vw,13px)!important;line-height:1.6!important;margin:12px 0 16px!important;max-width:100%!important}
+ #home .hero-left .hero-buttons{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+ #home .hero-left .button{min-height:38px!important;padding:9px 12px!important;font-size:10px!important}
+ #home .hero-left .socials{display:flex!important;gap:8px!important;margin-top:12px!important}
+ #home .hero-left .socials a{width:29px!important;height:29px!important}
+ #home .hero-art{grid-area:art!important;display:block!important;position:relative!important;width:100%!important;height:clamp(350px,54vw,440px)!important;min-height:350px!important;max-height:440px!important;margin:0!important;padding:0!important;overflow:visible!important}
+ #home .hero-art .portrait-wrap{position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:0!important;width:min(76%,270px)!important;height:95%!important;max-height:420px!important;transform:translateX(-50%)!important}
+ #home .hero-art .portrait{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:bottom center!important}
+ #home .hero-art .code-window{left:0!important;right:auto!important;top:3%!important;width:48%!important;max-width:170px!important;padding:9px!important;transform:rotate(-3deg)!important}
+ #home .hero-art .code-window pre{font-size:8px!important;line-height:1.4!important}
+ #home .hero-art .focus-card{left:auto!important;right:0!important;top:14%!important;bottom:auto!important;width:48%!important;max-width:180px!important;padding:9px!important;transform:none!important}
+ #home .hero-art .focus-card a{font-size:8px!important;padding:5px 0!important}
+ #home>.stats{grid-area:stats!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:min(100%,560px)!important;margin:0 auto!important;padding:10px 6px!important}
+ #home>.stats>div{min-width:0!important;padding:6px 3px!important}
+ #home>.stats strong{font-size:clamp(16px,3vw,22px)!important}
+ #home>.stats small{font-size:8px!important;line-height:1.2!important}
+ #home .scroll-hint{grid-area:hint!important;display:block!important;position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;margin:0 auto!important;font-size:8px!important}
+ .motion-marquee{margin-top:0!important}
+ main section[id]{scroll-margin-top:78px!important}
+}
