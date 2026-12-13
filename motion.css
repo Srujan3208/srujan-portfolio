@@ -1698,3 +1698,72 @@ body.portfolio-entered > footer .footer-social a {
     font-size:10px!important;
   }
 }
+
+
+/* CONSISTENT SECTION RHYTHM — reduce oversized gaps without compressing content */
+@media screen and (min-width:981px) {
+  body.portfolio-entered main>section.section {
+    padding-top:76px!important;
+    padding-bottom:76px!important;
+  }
+  body.portfolio-entered main>section.section .section-head {
+    margin-bottom:30px!important;
+  }
+  body.portfolio-entered main>section.section .section-head h2 {
+    font-size:clamp(38px,3.7vw,50px)!important;
+    line-height:1.12!important;
+    margin:12px 0!important;
+  }
+  body.portfolio-entered #projects .project-grid { gap:18px!important; }
+  body.portfolio-entered #projects .project { padding:23px!important; }
+  body.portfolio-entered #experience .timeline { gap:11px!important; }
+  body.portfolio-entered #skills .skill-grid { gap:10px!important; }
+  body.portfolio-entered #skills .skill-grid>div { min-height:88px!important; }
+  body.portfolio-entered #learning .cert-grid { gap:14px!important; }
+  body.portfolio-entered #learning .cert-card { padding:21px!important; }
+  body.portfolio-entered #certifications .certificate-grid,
+  body.portfolio-entered #recognition .recognition-grid { gap:16px!important; }
+  body.portfolio-entered #certifications .certificate-card { padding:21px!important; }
+  body.portfolio-entered .contact-panel { padding:38px!important; gap:28px!important; }
+}
+@media screen and (min-width:601px) and (max-width:980px) {
+  body.portfolio-entered main>section.section {
+    padding-top:64px!important;
+    padding-bottom:64px!important;
+  }
+  body.portfolio-entered main>section.section .section-head { margin-bottom:26px!important; }
+  body.portfolio-entered main>section.section .section-head h2 {
+    font-size:clamp(34px,5vw,44px)!important;
+    line-height:1.14!important;
+    margin:10px 0!important;
+  }
+  body.portfolio-entered #projects .project { padding:21px!important; }
+  body.portfolio-entered #learning .cert-card,
+  body.portfolio-entered #certifications .certificate-card { padding:20px!important; }
+  body.portfolio-entered .contact-panel { padding:30px!important; gap:22px!important; }
+}
+@media screen and (max-width:600px) {
+  body.portfolio-entered main>section.section {
+    padding:54px 16px!important;
+  }
+  body.portfolio-entered main>section.section .section-head { margin-bottom:22px!important; }
+  body.portfolio-entered main>section.section .section-head h2 {
+    font-size:clamp(29px,8vw,36px)!important;
+    line-height:1.16!important;
+    letter-spacing:-.7px!important;
+    margin:9px 0!important;
+  }
+  body.portfolio-entered #projects .project-grid,
+  body.portfolio-entered #learning .cert-grid,
+  body.portfolio-entered #certifications .certificate-grid,
+  body.portfolio-entered #recognition .recognition-grid { gap:13px!important; }
+  body.portfolio-entered #projects .project,
+  body.portfolio-entered #learning .cert-card,
+  body.portfolio-entered #certifications .certificate-card,
+  body.portfolio-entered #recognition .recognition-grid>div { padding:18px!important; }
+  body.portfolio-entered #experience .timeline { gap:10px!important; }
+  body.portfolio-entered #experience .timeline article { gap:10px!important; }
+  body.portfolio-entered #skills .skill-grid { gap:8px!important; }
+  body.portfolio-entered #skills .skill-grid>div { min-height:76px!important; }
+  body.portfolio-entered .contact-panel { padding:22px!important; gap:18px!important; }
+}
