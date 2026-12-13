@@ -1,0 +1,47 @@
+/* Desktop composition correction: keep floating focus panel behind portrait. */
+@media(min-width:981px){
+ body.portfolio-entered #home.hero .hero-art{isolation:isolate!important;overflow:visible!important}
+ body.portfolio-entered #home.hero .hero-art>.code-window.glass{z-index:3!important}
+ body.portfolio-entered #home.hero .hero-art>.focus-card.glass{
+  z-index:2!important;right:0!important;top:13%!important;
+  opacity:.94!important;filter:saturate(.92)!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.portrait-wrap{
+  z-index:5!important;position:absolute!important;
+ }
+}
+/* Footer is a real full-width section after main content, never clipped or collapsed. */
+body.portfolio-entered>footer.site-footer{
+ position:relative!important;display:block!important;
+ width:100%!important;min-height:150px!important;height:auto!important;
+ max-height:none!important;visibility:visible!important;opacity:1!important;
+ overflow:visible!important;clear:both!important;z-index:2!important;
+ margin:0!important;padding:0 clamp(24px,6vw,92px)!important;
+ box-sizing:border-box!important;
+}
+body.portfolio-entered>footer.site-footer>.footer-main{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(280px,1fr) auto!important;
+ align-items:center!important;gap:28px!important;
+ width:100%!important;min-height:150px!important;height:auto!important;
+ max-height:none!important;padding:32px 0!important;
+ visibility:visible!important;opacity:1!important;
+}
+body.portfolio-entered>footer.site-footer .footer-identity,
+body.portfolio-entered>footer.site-footer .footer-email,
+body.portfolio-entered>footer.site-footer .footer-social,
+body.portfolio-entered>footer.site-footer .footer-copyright,
+body.portfolio-entered>footer.site-footer .footer-top{
+ visibility:visible!important;opacity:1!important;
+}
+@media(max-width:980px){
+ body.portfolio-entered>footer.site-footer{padding:0 22px!important}
+ body.portfolio-entered>footer.site-footer>.footer-main{
+  grid-template-columns:minmax(0,1fr) auto!important;
+  gap:18px!important;min-height:0!important;padding:26px 0!important;
+ }
+ body.portfolio-entered>footer.site-footer .footer-email{grid-column:1/-1!important}
+}
+@media(max-width:760px){
+ body.portfolio-entered>footer.site-footer>.footer-main{grid-template-columns:minmax(0,1fr) auto!important}
+}
