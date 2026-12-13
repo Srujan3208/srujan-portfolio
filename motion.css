@@ -205,3 +205,22 @@ html.android-mobile-layout #home>.stats small{font-size:8px!important;line-heigh
 html.android-mobile-layout #home .scroll-hint{display:none!important}
 html.android-mobile-layout .motion-marquee{margin-top:0!important}
 html.android-mobile-layout main section[id]{scroll-margin-top:78px!important}
+
+/* REMOVE LEGACY MOBILE HEADER SPACER — this was the remaining blank gap.
+   Older styles.css rules add 154–164px body padding for an earlier tall header.
+   The current header is fixed and only 68px high, so that spacer must be zero. */
+html.android-mobile-layout body,
+html.android-mobile-layout body.portfolio-entered,
+html.android-mobile-layout body.portfolio-locked{
+ padding-top:0!important;margin-top:0!important;
+}
+html.android-mobile-layout body main{
+ margin-top:0!important;padding-top:0!important;
+}
+html.android-mobile-layout #home.hero{
+ margin-top:0!important;padding-top:78px!important;
+ min-height:0!important;height:auto!important;justify-content:flex-start!important;align-content:flex-start!important;
+}
+html.android-mobile-layout #home .hero-left{
+ margin-top:0!important;padding-top:0!important;align-self:flex-start!important;
+}
