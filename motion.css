@@ -288,3 +288,39 @@ html.android-mobile-layout #home .hero-left{
  .motion-marquee{margin-top:0!important}
  main section[id]{scroll-margin-top:78px!important}
 }
+
+/* ANDROID WIDE VIEWPORT: visible single-row navigation + compact two-column hero */
+@media screen and (min-width:601px){
+ html.android-mobile-layout header.topbar,html.android-mobile-layout header.topbar.is-compact{position:sticky!important;top:0!important;width:100%!important;height:66px!important;min-height:66px!important;max-height:66px!important;margin:0!important;padding:0 14px!important;display:grid!important;grid-template-columns:100px minmax(0,1fr) 34px!important;grid-template-rows:66px!important;align-items:center!important;gap:8px!important;border-radius:0!important;transform:none!important;overflow:visible!important;z-index:10000!important}
+ html.android-mobile-layout header.topbar .brand{grid-column:1!important;grid-row:1!important;display:flex!important;align-items:center!important;min-width:0!important;font-size:14px!important;gap:5px!important;white-space:nowrap!important}
+ html.android-mobile-layout header.topbar .brand-mark{width:25px!important;height:25px!important;flex:0 0 25px!important}
+ html.android-mobile-layout header.topbar nav.nav{grid-column:2!important;grid-row:1!important;position:static!important;display:flex!important;flex-flow:row nowrap!important;justify-content:space-between!important;align-items:center!important;width:100%!important;min-width:0!important;max-width:none!important;gap:clamp(4px,.8vw,9px)!important;padding:0!important;margin:0!important;transform:none!important;overflow:visible!important;visibility:visible!important;opacity:1!important}
+ html.android-mobile-layout header.topbar nav.nav>a{display:inline-flex!important;flex:0 1 auto!important;min-width:0!important;white-space:nowrap!important;font-size:clamp(7px,.95vw,10px)!important;line-height:1!important;padding:9px 0!important;visibility:visible!important;opacity:1!important}
+ html.android-mobile-layout header.topbar .top-actions{grid-column:3!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;min-width:0!important;gap:0!important}
+ html.android-mobile-layout header.topbar .icon-btn{display:grid!important;width:30px!important;height:30px!important;flex:0 0 30px!important}
+ html.android-mobile-layout header.topbar .menu-btn{display:none!important}
+ html.android-mobile-layout #home.hero{display:grid!important;position:relative!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;grid-template-areas:"intro art" "stats stats" "hint hint"!important;grid-template-rows:auto min-content min-content!important;align-items:center!important;align-content:center!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:24px 4.2% 28px!important;gap:10px 12px!important;overflow:hidden!important}
+ html.android-mobile-layout #home .hero-left{grid-area:intro!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;align-self:center!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;transform:none!important}
+ html.android-mobile-layout #home .hero-left .eyebrow{font-size:9px!important;margin:0 0 7px!important}
+ html.android-mobile-layout #home .hero-left h1{font-size:clamp(48px,7vw,72px)!important;line-height:.98!important;margin:6px 0 9px!important;letter-spacing:-.055em!important}
+ html.android-mobile-layout #home .hero-left .roles{display:flex!important;flex-wrap:wrap!important;gap:6px!important;font-size:9px!important;margin:0 0 9px!important}
+ html.android-mobile-layout #home .hero-left .hero-copy{font-size:clamp(10px,1.5vw,13px)!important;line-height:1.55!important;margin:8px 0 12px!important;max-width:100%!important}
+ html.android-mobile-layout #home .hero-left .hero-buttons{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+ html.android-mobile-layout #home .hero-left .button{min-height:36px!important;padding:8px 11px!important;font-size:10px!important}
+ html.android-mobile-layout #home .hero-left .socials{display:flex!important;gap:8px!important;margin-top:9px!important}
+ html.android-mobile-layout #home .hero-left .socials a{width:28px!important;height:28px!important}
+ html.android-mobile-layout #home .hero-art{grid-area:art!important;display:block!important;position:relative!important;width:100%!important;height:clamp(330px,48vw,430px)!important;min-height:330px!important;max-height:430px!important;margin:0!important;padding:0!important;overflow:visible!important;transform:none!important}
+ html.android-mobile-layout #home .hero-art .portrait-wrap{position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:0!important;width:min(76%,260px)!important;height:96%!important;max-height:410px!important;transform:translateX(-50%)!important}
+ html.android-mobile-layout #home .hero-art .portrait{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:bottom center!important}
+ html.android-mobile-layout #home .hero-art .code-window{left:0!important;right:auto!important;top:3%!important;width:47%!important;max-width:165px!important;padding:8px!important}
+ html.android-mobile-layout #home .hero-art .code-window pre{font-size:7px!important;line-height:1.35!important}
+ html.android-mobile-layout #home .hero-art .focus-card{left:auto!important;right:0!important;top:12%!important;bottom:auto!important;width:47%!important;max-width:175px!important;padding:8px!important}
+ html.android-mobile-layout #home .hero-art .focus-card a{font-size:8px!important;padding:4px 0!important}
+ html.android-mobile-layout #home>.stats{grid-area:stats!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:min(100%,560px)!important;margin:0 auto!important;padding:9px 5px!important}
+ html.android-mobile-layout #home>.stats>div{min-width:0!important;padding:5px 2px!important}
+ html.android-mobile-layout #home>.stats strong{font-size:clamp(15px,2.8vw,21px)!important}
+ html.android-mobile-layout #home>.stats small{font-size:7px!important;line-height:1.2!important}
+ html.android-mobile-layout #home .scroll-hint{grid-area:hint!important;display:block!important;position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;margin:0 auto!important;font-size:7px!important}
+ html.android-mobile-layout .motion-marquee{margin-top:0!important}
+ html.android-mobile-layout main section[id]{scroll-margin-top:72px!important}
+}
