@@ -24,41 +24,61 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInters
 const glow=document.querySelector('.cursor-glow');window.addEventListener('pointermove',e=>{if(glow){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'}});
 /* Active section navigation is managed centrally in motion.js. */
 
-/* Welcome gate: the visitor explicitly enters, then the complete portfolio is revealed. */
+/* Reliable welcome gate: unlock the portfolio atomically after the visitor enters. */
 (()=>{
  const loader=document.getElementById('site-loader');
  const enter=document.getElementById('enterPortfolio');
  if(!loader||!enter)return;
  let entered=false;
- const openPortfolio=()=>{
+ const revealPortfolio=()=>{
   if(entered)return;
   entered=true;
+  const body=document.body,root=document.documentElement;
   enter.disabled=true;
   enter.setAttribute('aria-busy','true');
   loader.classList.add('is-launching');
-  window.setTimeout(()=>{
-   loader.classList.add('is-hidden');
-   loader.setAttribute('aria-hidden','true');
-   document.body.classList.remove('portfolio-locked');
-   document.body.classList.add('portfolio-entered');
-   /* Never leave sections, cards or stats invisible after the intro transition.
-      Keep the page scrollable; all sections are present and can be explored. */
-   document.querySelectorAll('.reveal').forEach(el=>el.classList.add('revealed'));
-   document.querySelectorAll('.section,.project,.timeline article,.stats').forEach(el=>{
-    el.classList.add('revealed');
-    el.style.opacity='1';
-    el.style.visibility='visible';
-  });
-   window.scrollTo({left:0,top:0,behavior:'instant'});
-   window.setTimeout(()=>loader.remove(),950);
-  },850);
+  /* Unlock immediately so no transition, timer or animation can strand the visitor. */
+  body.classList.remove('portfolio-locked');
+  body.classList.add('portfolio-entered');
+  body.style.removeProperty('height');
+  body.style.removeProperty('overflow');
+  body.style.setProperty('overflow-x','hidden');
+  root.style.setProperty('overflow-y','auto');
+  root.style.setProperty('height','auto');
+  root.classList.add('portfolio-ready');
+  loader.setAttribute('aria-hidden','true');
+  loader.classList.add('is-hidden');
+  loader.style.setProperty('pointer-events','none','important');
+  document.querySelectorAll('.reveal,.section,.project,.timeline article,.stats,.motion-stagger')
+   .forEach(el=>{
+    el.classList.add('revealed','motion-visible');
+    el.style.setProperty('opacity','1','important');
+    el.style.setProperty('visibility','visible','important');
+    el.style.removeProperty('transform');
+    el.style.removeProperty('filter');
+   });
+  const header=document.querySelector('.topbar');
+  if(header){
+   header.style.setProperty('visibility','visible','important');
+   header.style.setProperty('opacity','1','important');
+   header.style.setProperty('pointer-events','auto','important');
+  }
+  document.querySelector('main')?.style.setProperty('visibility','visible','important');
+  window.scrollTo({left:0,top:0,behavior:'auto'});
+  window.setTimeout(()=>{if(loader.isConnected)loader.remove();},650);
  };
- enter.addEventListener('click',openPortfolio);
- enter.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();openPortfolio();}
+ enter.addEventListener('click',revealPortfolio);
+ /* Keyboard activation is native for a button; keep a failsafe for older browsers. */
+ enter.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();revealPortfolio();}
  });
+ /* If a browser restores the page from its back-forward cache, never leave it locked. */
+ window.addEventListener('pageshow',()=>{
+  if(rootHasEntered())return;
+ });
+ function rootHasEntered(){return document.body.classList.contains('portfolio-entered');}
 })();
- 
+
 /* Cinematic scroll engine: progress, subtle parallax, spatial depth and reveal */
 (()=> {
   const root=document.documentElement;
