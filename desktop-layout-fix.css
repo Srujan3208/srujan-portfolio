@@ -45,3 +45,12 @@ body.portfolio-entered>footer.site-footer .footer-top{
 @media(max-width:760px){
  body.portfolio-entered>footer.site-footer>.footer-main{grid-template-columns:minmax(0,1fr) auto!important}
 }
+
+
+/* Lift the Current Focus panel slightly higher while keeping it behind the portrait. */
+body.portfolio-entered #home.hero .hero-art>.focus-card.glass{
+ top:8%!important;
+}
+@media(min-width:981px){
+ body.portfolio-entered #home.hero .hero-art>.focus-card.glass{top:8%!important}
+}
