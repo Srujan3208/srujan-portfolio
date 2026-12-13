@@ -1,0 +1,33 @@
+/* Final desktop-only hero alignment. Keep the established composition and original portrait. */
+@media screen and (min-width: 981px) {
+  html body #home.hero .hero-art > .portrait-wrap {
+    translate: 0 -22px !important;
+  }
+  html body #home.hero .hero-art > .code-window.glass {
+    top: 2% !important;
+    translate: 0 -22px !important;
+  }
+  html body #home.hero .hero-art > .focus-card.glass {
+    top: 8% !important;
+    translate: 0 -22px !important;
+  }
+  html body #home.hero > .stats {
+    bottom: 158px !important;
+  }
+}
+/* Brand marks are inline SVGs so they do not depend on an external logo CDN. */
+.skill-grid .skill-logo.groq-logo svg,
+.skill-grid .skill-logo.grok-logo svg {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+.skill-grid .skill-logo.groq-logo { color: #22d3c5; }
+.skill-grid .skill-logo.grok-logo { color: #f4f7ff; }
+@media (max-width: 760px) {
+  .skill-grid .skill-logo.groq-logo svg,
+  .skill-grid .skill-logo.grok-logo svg {
+    width: 26px;
+    height: 26px;
+  }
+}
