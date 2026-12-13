@@ -3865,3 +3865,46 @@ html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
     animation:hero-orbit-precess-b 17s linear infinite!important;
   }
 }
+
+
+/* DEFINITIVE CONTINUOUS SPIN FOR BOTH HERO RINGS.
+   Rotate the colored elliptical tracks in their own tilted plane so the asymmetric
+   border highlights and orbiting nodes visibly travel around the portrait. */
+html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-a,
+html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  transform-origin:50% 50%!important;
+  transform-style:preserve-3d!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  animation-direction:normal!important;
+  animation-fill-mode:both!important;
+  animation-play-state:running!important;
+  will-change:transform!important;
+}
+html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-a {
+  animation-name:hero-ring-spin-clockwise!important;
+  animation-duration:10s!important;
+}
+html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+  animation-name:hero-ring-spin-counterclockwise!important;
+  animation-duration:14s!important;
+}
+@keyframes hero-ring-spin-clockwise {
+  from { transform:translate(-50%,-50%) rotateX(67deg) rotateY(-12deg) rotateZ(0deg); }
+  to   { transform:translate(-50%,-50%) rotateX(67deg) rotateY(-12deg) rotateZ(360deg); }
+}
+@keyframes hero-ring-spin-counterclockwise {
+  from { transform:translate(-50%,-50%) rotateX(74deg) rotateY(18deg) rotateZ(0deg); }
+  to   { transform:translate(-50%,-50%) rotateX(74deg) rotateY(18deg) rotateZ(-360deg); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-a {
+    animation:hero-ring-spin-clockwise 10s linear infinite!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+    animation:hero-ring-spin-counterclockwise 14s linear infinite!important;
+  }
+}
