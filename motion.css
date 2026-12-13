@@ -645,3 +645,50 @@ html.android-mobile-layout #home .hero-left{
 
 /* Exact edge-to-edge handoff: hero begins at the bottom edge of the 54px mobile header. */
 @media (max-width:760px){#home.hero{padding-top:54px!important;}}
+
+
+/* ANDROID FIRST-PAINT: eliminate the inherited full-screen hero centering */
+@media screen and (max-width:760px) {
+  html.android-mobile-layout body.portfolio-entered main {
+    margin:0!important; padding:0!important; position:relative!important; top:0!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home.hero {
+    position:relative!important; inset:auto!important; top:0!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"intro" "art" "stats"!important;
+    grid-template-rows:auto auto auto!important;
+    align-items:start!important; align-content:start!important; justify-content:start!important;
+    justify-items:stretch!important;
+    height:auto!important; min-height:0!important; max-height:none!important;
+    margin:0!important; padding:54px 14px 18px!important;
+    gap:10px!important; transform:none!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home.hero>.hero-cinema-scrim,
+  html.android-mobile-layout body.portfolio-entered #home.hero>.hero-grid {
+    position:absolute!important; inset:0!important; pointer-events:none!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left {
+    grid-area:intro!important; position:relative!important; inset:auto!important;
+    align-self:start!important; justify-self:stretch!important;
+    display:flex!important; flex-direction:column!important; align-items:flex-start!important;
+    width:100%!important; max-width:none!important; min-height:0!important; height:auto!important;
+    margin:0!important; padding:0!important; transform:none!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left .eyebrow {
+    margin:0 0 5px!important; padding:0!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left h1 {
+    margin:0 0 7px!important; padding:0!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art {
+    grid-area:art!important; position:relative!important; inset:auto!important;
+    align-self:start!important; justify-self:stretch!important;
+    width:100%!important; height:clamp(205px,58vw,260px)!important;
+    min-height:205px!important; max-height:260px!important;
+    margin:0!important; padding:0!important; transform:none!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home>.stats {
+    grid-area:stats!important; margin:0!important; padding:0!important;
+  }
+}
