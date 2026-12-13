@@ -4021,3 +4021,54 @@ html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
   from { transform:translate(-50%,-50%) rotateX(74deg) rotateZ(360deg)!important; }
   to   { transform:translate(-50%,-50%) rotateX(74deg) rotateZ(0deg)!important; }
 }
+
+
+/* REAL 3D RING ROTATION — the animated child is the visible ring border itself. */
+#home.hero .hero-art > .orbit {
+  border-color:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  perspective:1000px!important;
+}
+#home.hero .hero-art > .orbit > .orbit-rotor {
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  box-sizing:border-box!important;
+  border:1px solid rgba(216,180,254,.82)!important;
+  border-top:2px solid rgba(255,255,255,.98)!important;
+  border-left-color:rgba(168,85,247,.3)!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  transform-style:preserve-3d!important;
+  backface-visibility:visible!important;
+  transform-origin:50% 50%!important;
+  will-change:transform!important;
+}
+#home.hero .hero-art > .orbit.orbit-b > .orbit-rotor {
+  border-color:rgba(96,165,250,.78)!important;
+  border-bottom:2px solid rgba(224,231,255,.98)!important;
+  border-right-color:rgba(124,58,237,.24)!important;
+}
+#home.hero .hero-art > .orbit.orbit-a > .orbit-rotor {
+  animation:hero-ring-surface-a 8s linear infinite!important;
+}
+#home.hero .hero-art > .orbit.orbit-b > .orbit-rotor {
+  animation:hero-ring-surface-b 11s linear infinite!important;
+}
+@keyframes hero-ring-surface-a {
+  0% { transform:rotateX(67deg) rotateY(0deg) rotateZ(-10deg); }
+  25% { transform:rotateX(67deg) rotateY(90deg) rotateZ(-10deg); }
+  50% { transform:rotateX(67deg) rotateY(180deg) rotateZ(-10deg); }
+  75% { transform:rotateX(67deg) rotateY(270deg) rotateZ(-10deg); }
+  100% { transform:rotateX(67deg) rotateY(360deg) rotateZ(-10deg); }
+}
+@keyframes hero-ring-surface-b {
+  0% { transform:rotateX(74deg) rotateY(360deg) rotateZ(14deg); }
+  25% { transform:rotateX(74deg) rotateY(270deg) rotateZ(14deg); }
+  50% { transform:rotateX(74deg) rotateY(180deg) rotateZ(14deg); }
+  75% { transform:rotateX(74deg) rotateY(90deg) rotateZ(14deg); }
+  100% { transform:rotateX(74deg) rotateY(0deg) rotateZ(14deg); }
+}
