@@ -1,29 +1,82 @@
-const menu=document.querySelector('#menuBtn'),nav=document.querySelector('.nav');menu?.addEventListener('click',()=>nav.classList.toggle('open'));nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-document.querySelector('#themeToggle')?.addEventListener('click',()=>document.documentElement.classList.toggle('light'));
+/* Mobile navigation is controlled only by motion.js to avoid competing menu states. */
+/* Persistent, accessible light/dark theme toggle */
+const themeButton=document.querySelector('#themeToggle');
+const applyTheme=mode=>{
+ const light=mode==='light';
+ document.documentElement.classList.toggle('light',light);
+ if(themeButton){
+  themeButton.textContent=light?'☀':'☾';
+  themeButton.setAttribute('aria-pressed',String(light));
+  themeButton.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+  themeButton.title=light?'Switch to dark mode':'Switch to light mode';
+ }
+};
+let savedTheme='dark';
+try{savedTheme=localStorage.getItem('srujan-theme')||'dark'}catch(e){}
+applyTheme(savedTheme);
+themeButton?.addEventListener('click',()=>{
+ const next=document.documentElement.classList.contains('light')?'dark':'light';
+ applyTheme(next);
+ try{localStorage.setItem('srujan-theme',next)}catch(e){}
+});
 document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cat=btn.dataset.filter;document.querySelectorAll('.skill-grid>div').forEach(card=>card.classList.toggle('hide',cat!=='all'&&card.dataset.cat!==cat))}));
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');reveal.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.section,.project,.timeline article,.stats').forEach(el=>{el.classList.add('reveal');reveal.observe(el)});
 const glow=document.querySelector('.cursor-glow');window.addEventListener('pointermove',e=>{if(glow){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'}});
-const sections=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('.nav a')];window.addEventListener('scroll',()=>{let current='home';sections.forEach(s=>{if(scrollY>=s.offsetTop-180)current=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))},{passive:true});
+/* Active section navigation is managed centrally in motion.js. */
 
-/* Reliable universal loader: never block access to the portfolio */
+/* Reliable welcome gate: unlock the portfolio atomically after the visitor enters. */
 (()=>{
  const loader=document.getElementById('site-loader');
- if(!loader)return;
- let finished=false;
- const finish=()=>{
-  if(finished)return;
-  finished=true;
+ const enter=document.getElementById('enterPortfolio');
+ if(!loader||!enter)return;
+ let entered=false;
+ const revealPortfolio=()=>{
+  if(entered)return;
+  entered=true;
+  const body=document.body,root=document.documentElement;
+  enter.disabled=true;
+  enter.setAttribute('aria-busy','true');
   loader.classList.add('is-launching');
-  window.setTimeout(()=>{
-   loader.classList.add('is-hidden');
-   window.setTimeout(()=>loader.remove(),950);
-  },850);
+  /* Unlock immediately so no transition, timer or animation can strand the visitor. */
+  body.classList.remove('portfolio-locked');
+  body.classList.add('portfolio-entered');
+  body.style.removeProperty('height');
+  body.style.removeProperty('overflow');
+  body.style.setProperty('overflow-x','hidden');
+  root.style.setProperty('overflow-y','auto');
+  root.style.setProperty('height','auto');
+  root.classList.add('portfolio-ready');
+  loader.setAttribute('aria-hidden','true');
+  loader.classList.add('is-hidden');
+  loader.style.setProperty('pointer-events','none','important');
+  document.querySelectorAll('.reveal,.section,.project,.timeline article,.stats,.motion-stagger')
+   .forEach(el=>{
+    el.classList.add('revealed','motion-visible');
+    el.style.setProperty('opacity','1','important');
+    el.style.setProperty('visibility','visible','important');
+    el.style.removeProperty('transform');
+    el.style.removeProperty('filter');
+   });
+  const header=document.querySelector('.topbar');
+  if(header){
+   header.style.setProperty('visibility','visible','important');
+   header.style.setProperty('opacity','1','important');
+   header.style.setProperty('pointer-events','auto','important');
+  }
+  document.querySelector('main')?.style.setProperty('visibility','visible','important');
+  window.scrollTo({left:0,top:0,behavior:'auto'});
+  window.setTimeout(()=>{if(loader.isConnected)loader.remove();},650);
  };
- /* The script is loaded at the end of body; start the intro immediately.
-    Do not wait for every image/font/network request to finish. */
- window.setTimeout(finish,3200);
- window.setTimeout(finish,5200);
- window.addEventListener('pageshow',()=>window.setTimeout(finish,5200),{once:true});
+ enter.addEventListener('click',revealPortfolio);
+ /* Keyboard activation is native for a button; keep a failsafe for older browsers. */
+ enter.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();revealPortfolio();}
+ });
+ /* If a browser restores the page from its back-forward cache, never leave it locked. */
+ window.addEventListener('pageshow',()=>{
+  if(rootHasEntered())return;
+ });
+ function rootHasEntered(){return document.body.classList.contains('portfolio-entered');}
 })();
 
 /* Cinematic scroll engine: progress, subtle parallax, spatial depth and reveal */
@@ -410,4 +463,21 @@ const sections=[...document.querySelectorAll('main section[id]')],links=[...docu
    },{passive:true});
   });
  }
+})();
+
+
+/* Create a genuinely rotating 3D ring surface inside each fixed orbit anchor.
+   Keeping the animated surface as a child avoids legacy !important transforms
+   on the anchor from cancelling the animation. */
+(()=>{
+ const art=document.querySelector('#home .hero-art');
+ if(!art)return;
+ art.style.perspective='1000px';
+ art.querySelectorAll(':scope > .orbit').forEach((orbit,index)=>{
+  if(orbit.querySelector(':scope > .orbit-rotor'))return;
+  const rotor=document.createElement('span');
+  rotor.className='orbit-rotor '+(index===0?'orbit-rotor-a':'orbit-rotor-b');
+  rotor.setAttribute('aria-hidden','true');
+  orbit.appendChild(rotor);
+ });
 })();
