@@ -444,30 +444,3 @@ const glow=document.querySelector('.cursor-glow');window.addEventListener('point
   });
  }
 })();
-
-
-/* Accessible sticky-header scroll spy: keep the current section tab highlighted. */
-(()=> {
- const header=document.querySelector('header.topbar');
- const links=[...document.querySelectorAll('header.topbar nav.nav a[href^="#"]')];
- const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
- if(!header||!links.length||!sections.length)return;
- const activate=id=>{
-  links.forEach(a=>{
-   const active=a.getAttribute('href')==='#'+id;
-   a.classList.toggle('active',active);
-   if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
-  });
- };
- const observer=new IntersectionObserver(entries=>{
-  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
-  if(visible[0])activate(visible[0].target.id);
- },{root:null,rootMargin:'-68px 0px -58% 0px',threshold:[0,.1,.25,.5,.75]});
- sections.forEach(section=>observer.observe(section));
- links.forEach(link=>link.addEventListener('click',()=>{
-  const target=document.querySelector(link.getAttribute('href'));
-  if(target){activate(target.id);}
- }));
- const initial=sections.find(s=>s.id==='home')||sections[0];
- activate(initial.id);
-})();
