@@ -287,33 +287,47 @@ html body footer.site-footer .footer-copyright{display:block!important;flex:0 0 
  html body footer.site-footer .footer-social a{flex-basis:26px!important;width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important}
  html body footer.site-footer .footer-copyright{font-size:9px!important}
 }
-</style><style id="hero-cards-balanced-composition-v2">
-/* Desktop: place the two information panels behind the portrait, around shoulder level. */
+</style><style id="hero-cards-balanced-composition-v3">
+/* Desktop hero: larger, slightly lifted portrait; cards sit just above the shoulders, not overhead. */
 @media (min-width:981px){
- html body.portfolio-entered #home.hero .hero-art{position:relative!important;isolation:isolate!important;overflow:visible!important}
+ html body.portfolio-entered #home.hero .hero-art{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+ }
  html body.portfolio-entered #home.hero .hero-art>.portrait-wrap{
-  position:absolute!important;left:50%!important;right:auto!important;bottom:0!important;
-  width:min(46%,330px)!important;height:91%!important;max-height:560px!important;
-  transform:translateX(-50%)!important;z-index:20!important;pointer-events:none!important
+  position:absolute!important;left:50%!important;right:auto!important;bottom:2%!important;
+  width:min(52%,370px)!important;height:98%!important;max-height:610px!important;
+  transform:translateX(-50%)!important;z-index:20!important;pointer-events:none!important;
  }
  html body.portfolio-entered #home.hero .hero-art>.portrait-wrap>.portrait{
   display:block!important;width:100%!important;height:100%!important;max-width:100%!important;
-  object-fit:contain!important;object-position:center bottom!important
+  object-fit:contain!important;object-position:center bottom!important;
  }
  html body.portfolio-entered #home.hero .hero-art>.code-window.glass{
-  position:absolute!important;left:4%!important;right:auto!important;top:34%!important;
+  position:absolute!important;left:2%!important;right:auto!important;top:23%!important;
   width:clamp(190px,17vw,225px)!important;max-width:225px!important;min-width:190px!important;
-  padding:12px 13px!important;transform:rotate(-3deg)!important;
-  transform-origin:center!important;z-index:4!important
+  padding:12px 13px!important;transform:rotate(-2deg)!important;transform-origin:center!important;z-index:4!important;
  }
- html body.portfolio-entered #home.hero .hero-art>.code-window.glass pre{font-size:clamp(9px,.76vw,10.5px)!important;line-height:1.55!important}
+ html body.portfolio-entered #home.hero .hero-art>.code-window.glass pre{
+  font-size:clamp(9px,.76vw,10.5px)!important;line-height:1.55!important;
+ }
  html body.portfolio-entered #home.hero .hero-art>.focus-card.glass{
-  position:absolute!important;left:auto!important;right:4%!important;top:37%!important;
+  position:absolute!important;left:auto!important;right:2%!important;top:25%!important;
   width:clamp(185px,16vw,215px)!important;max-width:215px!important;min-width:185px!important;
-  padding:12px 13px!important;transform:rotate(3deg)!important;
-  transform-origin:center!important;z-index:4!important
+  padding:12px 13px!important;transform:rotate(2deg)!important;transform-origin:center!important;z-index:4!important;
  }
  html body.portfolio-entered #home.hero .hero-art>.focus-card.glass .card-label{font-size:9px!important;margin-bottom:7px!important}
  html body.portfolio-entered #home.hero .hero-art>.focus-card.glass a{font-size:10px!important;padding:5px 0!important}
+}
+/* One vertical scrollport only: html scrolls; body and main do not create nested scrollbars.
+   Use overflow-x:clip (not hidden), otherwise visible vertical overflow computes to auto. */
+html:has(body.portfolio-entered){
+ height:auto!important;min-height:100%!important;overflow-x:clip!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;
+}
+html body.portfolio-entered{
+ position:static!important;inset:auto!important;height:auto!important;min-height:100vh!important;max-height:none!important;
+ overflow-x:clip!important;overflow-y:visible!important;overscroll-behavior:initial!important;touch-action:pan-y!important;
+}
+html body.portfolio-entered>main{
+ height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overscroll-behavior:initial!important;
 }
 </style></body></html>
