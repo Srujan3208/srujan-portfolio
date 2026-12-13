@@ -4072,3 +4072,36 @@ html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
   75% { transform:rotateX(74deg) rotateY(90deg) rotateZ(14deg); }
   100% { transform:rotateX(74deg) rotateY(0deg) rotateZ(14deg); }
 }
+
+
+/* HIGH-VISIBILITY NEON ORBITS — stronger contrast on dark hero and mobile screens. */
+#home.hero .hero-art > .orbit > .orbit-rotor {
+  border:2px solid rgba(190,132,255,.98)!important;
+  border-top:3px solid #ffffff!important;
+  border-bottom:2px solid rgba(196,151,255,.92)!important;
+  box-shadow:
+    0 0 3px 1px rgba(255,255,255,.95),
+    0 0 9px 3px rgba(192,132,252,.98),
+    0 0 20px 6px rgba(168,85,247,.86),
+    0 0 38px 10px rgba(124,58,237,.52),
+    inset 0 0 10px rgba(192,132,252,.42)!important;
+  filter:brightness(1.55) saturate(1.45)!important;
+}
+#home.hero .hero-art > .orbit.orbit-b > .orbit-rotor {
+  border:2px solid rgba(96,190,255,.98)!important;
+  border-bottom:3px solid #f4fbff!important;
+  border-top:2px solid rgba(147,197,253,.96)!important;
+  box-shadow:
+    0 0 3px 1px rgba(255,255,255,.98),
+    0 0 9px 3px rgba(96,165,250,.98),
+    0 0 20px 6px rgba(59,130,246,.88),
+    0 0 38px 10px rgba(37,99,235,.55),
+    inset 0 0 10px rgba(96,165,250,.4)!important;
+  filter:brightness(1.6) saturate(1.5)!important;
+}
+@media(max-width:760px) {
+  #home.hero .hero-art > .orbit > .orbit-rotor {
+    border-width:2px!important;
+    box-shadow:0 0 4px 1px #fff,0 0 11px 4px rgba(192,132,252,.98),0 0 27px 9px rgba(168,85,247,.88),inset 0 0 12px rgba(192,132,252,.5)!important;
+  }
+}
