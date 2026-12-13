@@ -78,36 +78,69 @@
   ]
 }
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><script>try{if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){document.documentElement.classList.add("android-mobile-layout")}}catch(e){}</script><link rel="stylesheet" href="styles.css?v=20261213-copy-left-portrait-right"><link rel="stylesheet" href="motion.css?v=20261213-neon-ring-visibility-v10"><link rel="stylesheet" href="premium-motion.css?v=20261213-premium-motion-v1"><link rel="stylesheet" href="desktop-layout-fix.css?v=20261213-portrait-clearance-v5"><link rel="stylesheet" href="footer-refinement.css?v=20261213-footer-singlebar-v3">
-<style id="hero-portrait-clearance-final">
-@media (min-width: 981px) {
- html body #home.hero .hero-art {
-  position:relative!important; isolation:isolate!important; overflow:visible!important;
+<style id="final-hero-clearance-and-footer-fit">
+/* Desktop/tablet: separate both floating cards from the portrait silhouette. */
+@media (min-width:761px){
+ html body #home.hero .hero-art{position:relative!important;isolation:isolate!important;overflow:visible!important}
+ html body #home.hero .hero-art>.portrait-wrap{
+  position:absolute!important;left:50%!important;bottom:0!important;
+  transform:translateX(-50%)!important;width:min(62%,430px)!important;height:96%!important;
+  z-index:1000!important;isolation:isolate!important;pointer-events:none!important;
  }
- html body #home.hero .hero-art > .portrait-wrap {
-  position:absolute!important; left:50%!important; bottom:0!important;
-  transform:translateX(-50%)!important;
-  width:min(62%,430px)!important; height:96%!important;
-  z-index:100!important; isolation:isolate!important;
-  pointer-events:none!important;
+ html body #home.hero .hero-art>.portrait-wrap>.portrait{
+  position:relative!important;display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:bottom center!important;z-index:1001!important;
  }
- html body #home.hero .hero-art > .portrait-wrap > img.portrait {
-  position:relative!important; display:block!important;
-  width:100%!important; height:100%!important;
-  object-fit:contain!important; object-position:bottom center!important;
-  z-index:101!important;
+ html body #home.hero .hero-art>.code-window.glass{
+  position:absolute!important;left:-34%!important;right:auto!important;top:3%!important;
+  width:clamp(210px,17vw,260px)!important;max-width:260px!important;
+  z-index:2!important;transform:rotate(-2deg)!important;transform-origin:top left!important;
  }
- html body #home.hero .hero-art > .code-window.glass {
-  position:absolute!important; left:-12%!important; right:auto!important;
-  top:5%!important; width:clamp(235px,19vw,285px)!important;
-  max-width:285px!important; z-index:5!important;
-  transform:rotate(-2deg)!important; transform-origin:top left!important;
+ html body #home.hero .hero-art>.focus-card.glass{
+  position:absolute!important;left:auto!important;right:-34%!important;top:3%!important;
+  width:clamp(205px,17vw,255px)!important;max-width:255px!important;
+  z-index:1!important;transform:rotate(2deg)!important;transform-origin:top right!important;
  }
- html body #home.hero .hero-art > .focus-card.glass {
-  position:absolute!important; left:auto!important; right:-12%!important;
-  top:7%!important; width:clamp(220px,18vw,265px)!important;
-  max-width:265px!important; z-index:4!important;
-  transform:rotate(2deg)!important; transform-origin:top right!important;
- }
+}
+/* One-line footer that cannot create a horizontal overflow/secondary scrollbar. */
+html,body{max-width:100%!important;overflow-x:clip!important}
+html body>footer.site-footer{width:100%!important;max-width:100%!important;overflow-x:clip!important;box-sizing:border-box!important;padding:0 clamp(12px,2.5vw,36px)!important}
+html body>footer.site-footer>.footer-main{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+ justify-content:space-between!important;gap:clamp(8px,1.6vw,22px)!important;
+ width:100%!important;max-width:1440px!important;min-width:0!important;
+ min-height:64px!important;height:auto!important;margin:0 auto!important;padding:9px 0!important;
+ box-sizing:border-box!important;overflow:hidden!important;
+}
+html body>footer.site-footer .footer-identity{display:flex!important;flex:0 1 auto!important;flex-direction:row!important;align-items:center!important;gap:9px!important;min-width:0!important}
+html body>footer.site-footer .footer-identity .brand{font-size:14px!important;white-space:nowrap!important}
+html body>footer.site-footer .footer-note{display:none!important}
+html body>footer.site-footer .footer-email{display:flex!important;flex:0 1 auto!important;align-items:center!important;gap:7px!important;width:auto!important;min-width:0!important;min-height:0!important;padding:6px 9px!important;white-space:nowrap!important}
+html body>footer.site-footer .footer-email-icon{display:none!important}
+html body>footer.site-footer .footer-email>span:nth-child(2){display:block!important;min-width:0!important}
+html body>footer.site-footer .footer-email small{display:none!important}
+html body>footer.site-footer .footer-email strong{font-size:clamp(9px,.85vw,11px)!important;white-space:nowrap!important}
+html body>footer.site-footer .footer-social{display:flex!important;flex:0 0 auto!important;gap:6px!important}
+html body>footer.site-footer .footer-social a{flex:0 0 30px!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important}
+html body>footer.site-footer .footer-copyright{display:block!important;flex:0 0 auto!important;margin:0!important;padding:0!important;border:0!important;font-size:10px!important;white-space:nowrap!important}
+html body>footer.site-footer .footer-top{display:grid!important;flex:0 0 30px!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;margin:0!important}
+@media(max-width:900px){
+ html body>footer.site-footer>.footer-main{gap:7px!important}
+ html body>footer.site-footer .footer-identity .brand{font-size:12px!important}
+ html body>footer.site-footer .footer-email strong{font-size:9px!important}
+ html body>footer.site-footer .footer-copyright{font-size:8px!important}
+ html body>footer.site-footer .footer-social{gap:3px!important}
+ html body>footer.site-footer .footer-social a{flex-basis:26px!important;width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important}
+ html body>footer.site-footer .footer-top{flex-basis:26px!important;width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important}
+}
+@media(max-width:620px){
+ html body>footer.site-footer>.footer-main{min-height:56px!important;gap:5px!important}
+ html body>footer.site-footer .footer-identity .brand{font-size:11px!important}
+ html body>footer.site-footer .footer-email{padding:5px!important}
+ html body>footer.site-footer .footer-email strong{font-size:8px!important}
+ html body>footer.site-footer .footer-copyright{font-size:7px!important}
+ html body>footer.site-footer .footer-social a{flex-basis:23px!important;width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important}
+ html body>footer.site-footer .footer-top{flex-basis:23px!important;width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important}
 }
 </style></head><body class="portfolio-entered">
 <div class="noise"></div><div class="cursor-glow"></div>
