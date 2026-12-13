@@ -692,3 +692,102 @@ html.android-mobile-layout #home .hero-left{
     grid-area:stats!important; margin:0!important; padding:0!important;
   }
 }
+
+
+/* MOBILE REFERENCE LAYOUT — compact two-row header + split hero */
+@media screen and (max-width:760px) {
+  html.android-mobile-layout body.portfolio-entered { overflow-x:hidden!important; }
+  html.android-mobile-layout body.portfolio-entered header.topbar,
+  html.android-mobile-layout body.portfolio-entered header.topbar.is-compact {
+    position:fixed!important; top:0!important; left:0!important; right:0!important;
+    width:100%!important; height:62px!important; min-height:62px!important; max-height:62px!important;
+    display:grid!important; grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:29px 32px!important; align-items:center!important;
+    gap:0!important; padding:0 9px!important; margin:0!important;
+    background:rgba(5,6,10,.98)!important; border-bottom:1px solid rgba(190,170,255,.22)!important;
+    border-radius:0!important; box-shadow:0 5px 18px rgba(0,0,0,.28)!important;
+    transform:none!important; z-index:2147483647!important;
+  }
+  html.android-mobile-layout header.topbar .brand { grid-column:1!important; grid-row:1!important; display:flex!important; gap:5px!important; align-items:center!important; }
+  html.android-mobile-layout header.topbar .brand-mark { width:20px!important; height:21px!important; font-size:12px!important; }
+  html.android-mobile-layout header.topbar .brand>span:nth-child(2) { display:inline!important; font-size:10px!important; }
+  html.android-mobile-layout header.topbar .top-actions { grid-column:2!important; grid-row:1!important; display:flex!important; }
+  html.android-mobile-layout header.topbar .icon-btn { display:none!important; }
+  html.android-mobile-layout header.topbar .menu-btn { display:none!important; }
+  html.android-mobile-layout header.topbar nav.nav {
+    grid-column:1 / -1!important; grid-row:2!important; display:flex!important;
+    align-items:center!important; justify-content:space-between!important;
+    width:100%!important; min-width:0!important; height:32px!important;
+    gap:0!important; margin:0!important; padding:0!important; overflow:visible!important;
+    white-space:nowrap!important;
+  }
+  html.android-mobile-layout header.topbar nav.nav a {
+    display:inline-flex!important; align-items:center!important; justify-content:center!important;
+    flex:0 1 auto!important; min-width:0!important; padding:0 1px!important; margin:0!important;
+    font-size:clamp(5.5px,1.65vw,8px)!important; line-height:1!important;
+    letter-spacing:-.2px!important; white-space:nowrap!important; opacity:1!important;
+    color:#eeeaf7!important; transform:none!important;
+  }
+  html.android-mobile-layout header.topbar nav.nav a.active { color:#c6a0ff!important; }
+  html.android-mobile-layout .motion-menu-backdrop { display:none!important; }
+  html.android-mobile-layout body.portfolio-entered main { margin:0!important; padding:0!important; }
+  html.android-mobile-layout body.portfolio-entered #home.hero {
+    box-sizing:border-box!important; position:relative!important; inset:auto!important;
+    display:grid!important; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+    grid-template-areas:"intro art" "stats stats" "hint hint"!important;
+    grid-template-rows:auto minmax(0,auto) auto!important;
+    align-items:center!important; align-content:start!important; justify-content:stretch!important;
+    justify-items:stretch!important; gap:12px 7px!important;
+    width:100%!important; height:auto!important; min-height:0!important; max-height:none!important;
+    margin:0!important; padding:82px 13px 20px!important;
+    transform:none!important; overflow:hidden!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left {
+    grid-area:intro!important; position:relative!important; inset:auto!important;
+    display:flex!important; flex-direction:column!important; align-items:flex-start!important;
+    align-self:center!important; justify-self:stretch!important;
+    width:100%!important; min-width:0!important; max-width:none!important; height:auto!important; min-height:0!important;
+    margin:0!important; padding:0!important; transform:none!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left .eyebrow { font-size:7px!important; letter-spacing:.8px!important; margin:0 0 7px!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left h1 { font-size:clamp(30px,8.4vw,43px)!important; line-height:.98!important; letter-spacing:-.06em!important; margin:0 0 7px!important; white-space:nowrap!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left .roles { display:flex!important; flex-wrap:wrap!important; gap:3px!important; font-size:6.5px!important; line-height:1.35!important; margin:0 0 8px!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left .hero-copy { font-size:clamp(7px,2vw,9px)!important; line-height:1.5!important; margin:0 0 9px!important; overflow-wrap:normal!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left .hero-buttons { display:flex!important; flex-direction:row!important; flex-wrap:wrap!important; gap:5px!important; width:100%!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left .button { min-height:26px!important; padding:5px 7px!important; font-size:6.5px!important; white-space:nowrap!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left .socials { display:flex!important; gap:5px!important; margin-top:7px!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left .socials a { width:22px!important; height:22px!important; min-width:22px!important; font-size:9px!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art {
+    grid-area:art!important; position:relative!important; inset:auto!important;
+    display:block!important; align-self:center!important; justify-self:stretch!important;
+    width:100%!important; height:clamp(235px,67vw,285px)!important;
+    min-height:235px!important; max-height:285px!important;
+    margin:0!important; padding:0!important; transform:none!important; overflow:visible!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .portrait-wrap {
+    position:absolute!important; left:50%!important; right:auto!important; top:auto!important; bottom:0!important;
+    width:min(76%,190px)!important; height:92%!important; max-height:none!important;
+    transform:translateX(-50%)!important; z-index:8!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .portrait { display:block!important; width:100%!important; height:100%!important; object-fit:contain!important; object-position:bottom center!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .globe { width:150px!important; height:150px!important; top:32px!important; left:50%!important; transform:translateX(-50%)!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .orbit { width:165px!important; height:50px!important; left:50%!important; top:65%!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .code-window { left:-2px!important; right:auto!important; top:5px!important; width:58%!important; max-width:118px!important; padding:6px!important; z-index:5!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .code-window pre { font-size:5.5px!important; line-height:1.35!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .focus-card { right:-2px!important; left:auto!important; top:48px!important; bottom:auto!important; width:58%!important; max-width:122px!important; padding:6px!important; z-index:6!important; }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .focus-card a { font-size:6px!important; padding:4px 0!important; }
+  html.android-mobile-layout body.portfolio-entered #home>.stats {
+    grid-area:stats!important; display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    width:100%!important; max-width:none!important; margin:0!important; padding:7px 3px!important;
+    gap:0!important; align-self:start!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home>.stats>div { min-width:0!important; padding:4px 2px!important; }
+  html.android-mobile-layout body.portfolio-entered #home>.stats strong { font-size:clamp(12px,3.8vw,17px)!important; }
+  html.android-mobile-layout body.portfolio-entered #home>.stats small { font-size:5.5px!important; line-height:1.2!important; }
+  html.android-mobile-layout body.portfolio-entered #home .scroll-hint { grid-area:hint!important; display:none!important; }
+  html.android-mobile-layout body.portfolio-entered main section[id] { scroll-margin-top:70px!important; }
+}
+@media screen and (max-width:390px) {
+  html.android-mobile-layout body.portfolio-entered #home.hero { padding-left:10px!important; padding-right:10px!important; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important; gap:9px 5px!important; }
+  html.android-mobile-layout header.topbar nav.nav a { font-size:5.7px!important; }
+}
