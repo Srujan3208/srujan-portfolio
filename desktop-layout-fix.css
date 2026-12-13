@@ -54,3 +54,58 @@ body.portfolio-entered #home.hero .hero-art>.focus-card.glass{
 @media(min-width:981px){
  body.portfolio-entered #home.hero .hero-art>.focus-card.glass{top:8%!important}
 }
+
+
+/* Desktop hero refinement: readable code card + focus panel behind the portrait. */
+@media (min-width:981px){
+ body.portfolio-entered #home.hero .hero-art{
+  isolation:isolate!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.portrait-wrap{
+  z-index:12!important;
+  isolation:isolate!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.portrait-wrap .portrait{
+  position:relative!important;z-index:12!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.focus-card.glass{
+  top:3%!important;
+  right:-1%!important;
+  left:auto!important;
+  width:clamp(245px,22vw,330px)!important;
+  max-width:330px!important;
+  padding:17px 19px!important;
+  z-index:1!important;
+  opacity:.9!important;
+  transform:scale(.94)!important;
+  transform-origin:top right!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.code-window.glass{
+  top:2%!important;
+  left:-1%!important;
+  right:auto!important;
+  width:clamp(270px,25vw,370px)!important;
+  max-width:370px!important;
+  min-height:0!important;
+  padding:15px 17px!important;
+  z-index:3!important;
+  transform:scale(1)!important;
+  transform-origin:top left!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.code-window.glass pre{
+  font-size:clamp(10px,.82vw,12px)!important;
+  line-height:1.65!important;
+  white-space:pre-wrap!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.code-window.glass .window-dots{
+  margin-bottom:10px!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.focus-card.glass .card-label{
+  font-size:10px!important;letter-spacing:1.5px!important;
+  margin-bottom:10px!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.focus-card.glass a{
+  font-size:12px!important;line-height:1.5!important;
+  padding:7px 0!important;
+ }
+}
