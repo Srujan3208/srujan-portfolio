@@ -1157,3 +1157,72 @@ html.android-mobile-layout #home .hero-left{
     width:82%!important; max-width:82%!important;
   }
 }
+
+
+/* PHONE HERO: full-width artwork stage so both side panels remain readable */
+@media screen and (max-width:430px) {
+  body.portfolio-entered #home.hero {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"intro" "art" "stats"!important;
+    grid-template-rows:auto 350px auto!important;
+    min-height:0!important;
+    height:auto!important;
+    padding:68px 14px 22px!important;
+    gap:10px!important;
+    overflow:visible!important;
+  }
+  body.portfolio-entered #home .hero-left {
+    grid-area:intro!important;
+    width:100%!important;
+    max-width:none!important;
+  }
+  body.portfolio-entered #home .hero-art {
+    grid-area:art!important;
+    width:100%!important;
+    height:350px!important;
+    min-height:350px!important;
+    max-height:350px!important;
+    margin:0!important;
+    overflow:visible!important;
+  }
+  body.portfolio-entered #home .hero-art .code-window {
+    left:1%!important;
+    top:18px!important;
+    width:43%!important;
+    max-width:43%!important;
+    padding:10px!important;
+  }
+  body.portfolio-entered #home .hero-art .focus-card {
+    right:1%!important;
+    top:58px!important;
+    width:43%!important;
+    max-width:43%!important;
+    padding:10px!important;
+  }
+  body.portfolio-entered #home .hero-art .code-window pre {
+    font-size:6.5px!important;
+    line-height:1.55!important;
+  }
+  body.portfolio-entered #home .hero-art .focus-card .card-label,
+  body.portfolio-entered #home .hero-art .focus-card a {
+    font-size:7px!important;
+  }
+  body.portfolio-entered #home .hero-art .portrait-wrap {
+    left:50%!important;
+    bottom:0!important;
+    width:48%!important;
+    max-width:48%!important;
+    height:92%!important;
+    transform:translateX(-50%)!important;
+  }
+  body.portfolio-entered #home>.stats {
+    grid-area:stats!important;
+    width:100%!important;
+    margin:0!important;
+  }
+}
+@media screen and (max-width:360px) {
+  body.portfolio-entered #home.hero { padding-inline:10px!important; }
+  body.portfolio-entered #home .hero-art { height:320px!important; min-height:320px!important; }
+  body.portfolio-entered #home .hero-art .portrait-wrap { width:52%!important; max-width:52%!important; }
+}
