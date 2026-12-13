@@ -8,4 +8,9 @@
   <url>
     <loc>https://srujan-portfolio-dun.vercel.app/about-srujan.html</loc>
   </url>
+  <url>
+    <loc>https://srujan-portfolio-dun.vercel.app/srujan/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
