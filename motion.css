@@ -3999,3 +3999,25 @@ html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
 #home.hero .hero-art > .orbit.orbit-b::after {animation-duration:8s!important;}
 @keyframes hero-track-marker-forward {from{offset-distance:0%}to{offset-distance:100%}}
 @keyframes hero-track-marker-reverse {from{offset-distance:100%}to{offset-distance:0%}}
+
+
+/* ACTUAL RING ROTATION — rotate the complete elliptical border, not only its lights.
+   The two tracks turn in opposite directions while their travelling markers remain. */
+#home.hero .hero-art > .orbit.orbit-a {
+  animation:hero-whole-ring-a 11s linear infinite!important;
+  transform-origin:50% 50%!important;
+  animation-play-state:running!important;
+}
+#home.hero .hero-art > .orbit.orbit-b {
+  animation:hero-whole-ring-b 15s linear infinite!important;
+  transform-origin:50% 50%!important;
+  animation-play-state:running!important;
+}
+@keyframes hero-whole-ring-a {
+  from { transform:translate(-50%,-50%) rotateX(67deg) rotateZ(0deg)!important; }
+  to   { transform:translate(-50%,-50%) rotateX(67deg) rotateZ(360deg)!important; }
+}
+@keyframes hero-whole-ring-b {
+  from { transform:translate(-50%,-50%) rotateX(74deg) rotateZ(360deg)!important; }
+  to   { transform:translate(-50%,-50%) rotateX(74deg) rotateZ(0deg)!important; }
+}
