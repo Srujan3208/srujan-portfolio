@@ -2901,3 +2901,168 @@ html body #about .about-grid > .about-visual {
 html body #about .about-grid > .about-visual .about-photo {
   background:transparent!important;
 }
+
+
+/* VERIFIED FIX — tablet / Android desktop viewport: intro LEFT, portrait RIGHT, stats BELOW.
+   This is intentionally last in motion.css because its legacy max-width:980px
+   rules were forcing the hero back into a single-column stack after styles.css. */
+@media screen and (min-width:601px) and (max-width:980px) {
+  html.android-mobile-layout body.portfolio-entered #home.hero,
+  body.portfolio-entered #home.hero {
+    display:grid!important;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+    grid-template-areas:"intro art" "stats stats"!important;
+    grid-template-rows:minmax(340px,auto) auto!important;
+    align-items:center!important;
+    align-content:center!important;
+    justify-content:stretch!important;
+    gap:16px 14px!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:88px clamp(14px,3.5vw,32px) 24px!important;
+    overflow:hidden!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left,
+  body.portfolio-entered #home .hero-left {
+    grid-area:intro!important;
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+    align-self:center!important;
+    justify-self:start!important;
+    text-align:left!important;
+    order:initial!important;
+    z-index:6!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left h1,
+  body.portfolio-entered #home .hero-left h1 {
+    font-size:clamp(40px,7.2vw,66px)!important;
+    line-height:.98!important;
+    margin:8px 0 10px!important;
+    letter-spacing:-.05em!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left .roles,
+  body.portfolio-entered #home .hero-left .roles {
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:6px!important;
+    font-size:clamp(8px,1.35vw,11px)!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left .hero-copy,
+  body.portfolio-entered #home .hero-left .hero-copy {
+    max-width:100%!important;
+    font-size:clamp(10px,1.65vw,13px)!important;
+    line-height:1.58!important;
+    margin:12px 0!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left .hero-buttons,
+  body.portfolio-entered #home .hero-left .hero-buttons {
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:7px!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-left .button,
+  body.portfolio-entered #home .hero-left .button {
+    min-height:34px!important;
+    padding:8px 10px!important;
+    font-size:9px!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art,
+  body.portfolio-entered #home .hero-art {
+    grid-area:art!important;
+    position:relative!important;
+    display:block!important;
+    width:100%!important;
+    height:clamp(330px,49vw,410px)!important;
+    min-height:330px!important;
+    max-height:410px!important;
+    margin:0!important;
+    padding:0!important;
+    align-self:center!important;
+    justify-self:end!important;
+    order:initial!important;
+    overflow:visible!important;
+    isolation:isolate!important;
+    transform:none!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .portrait-wrap,
+  body.portfolio-entered #home .hero-art .portrait-wrap {
+    position:absolute!important;
+    left:50%!important;
+    right:auto!important;
+    top:auto!important;
+    bottom:0!important;
+    width:min(82%,270px)!important;
+    max-width:270px!important;
+    height:94%!important;
+    max-height:390px!important;
+    display:flex!important;
+    align-items:flex-end!important;
+    justify-content:center!important;
+    transform:translateX(-50%)!important;
+    z-index:5!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .portrait,
+  body.portfolio-entered #home .hero-art .portrait {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    max-width:100%!important;
+    object-fit:contain!important;
+    object-position:center bottom!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .globe,
+  body.portfolio-entered #home .hero-art .globe {
+    width:min(100%,360px)!important;
+    height:auto!important;
+    aspect-ratio:1!important;
+    left:50%!important;
+    top:5%!important;
+    transform:translateX(-50%)!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .code-window,
+  body.portfolio-entered #home .hero-art .code-window {
+    left:-2%!important;
+    right:auto!important;
+    top:5%!important;
+    width:52%!important;
+    max-width:175px!important;
+    min-height:0!important;
+    padding:8px!important;
+    z-index:2!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .hero-art .focus-card,
+  body.portfolio-entered #home .hero-art .focus-card {
+    right:-2%!important;
+    left:auto!important;
+    top:45%!important;
+    bottom:auto!important;
+    width:52%!important;
+    max-width:180px!important;
+    min-height:0!important;
+    padding:8px!important;
+    z-index:2!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home>.stats,
+  body.portfolio-entered #home>.stats {
+    grid-area:stats!important;
+    position:relative!important;
+    inset:auto!important;
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    width:100%!important;
+    max-width:920px!important;
+    margin:0 auto!important;
+    transform:none!important;
+    justify-self:center!important;
+    z-index:7!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #home .scroll-hint,
+  body.portfolio-entered #home .scroll-hint {display:none!important;}
+}
