@@ -3763,3 +3763,25 @@ html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
     will-change:auto!important;
   }
 }
+
+
+/* EXPLICIT HERO ORBIT FIX — animate the complete transform for consistent Android/iOS rendering.
+   The user requested visible orbit motion, so this decorative hero element keeps its motion
+   even when the OS reduced-motion preference is enabled; all other reduced-motion rules remain. */
+html body.portfolio-entered #home.hero .hero-art > .orbit {
+  rotate:none!important;
+  transform-origin:50% 50%!important;
+  animation:hero-orbit-transform 26s linear infinite!important;
+  will-change:transform;
+}
+html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+  animation:hero-orbit-transform-reverse 19s linear infinite!important;
+}
+@keyframes hero-orbit-transform {
+  from { transform:translate(-50%,-50%) rotate(-17deg); }
+  to { transform:translate(-50%,-50%) rotate(343deg); }
+}
+@keyframes hero-orbit-transform-reverse {
+  from { transform:translate(-50%,-50%) rotate(12deg); }
+  to { transform:translate(-50%,-50%) rotate(-348deg); }
+}
