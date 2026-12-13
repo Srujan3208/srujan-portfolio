@@ -1,0 +1,59 @@
+/* Premium motion layer — additive, accessible and GPU-friendly. */
+:root{--motion-ease:cubic-bezier(.22,1,.36,1);--motion-lime:#c8ff00;--motion-violet:#a78bfa;--motion-cyan:#67e8f9}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{isolation:isolate}
+#premium-scroll-progress{position:fixed;inset:0 auto auto 0;width:100%;height:2px;z-index:2147483000;pointer-events:none;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#c8ff00,#a78bfa 55%,#67e8f9);box-shadow:0 0 12px rgba(200,255,0,.55);will-change:transform}
+html.motion-enhanced .hero-left .eyebrow{animation:premium-fade-up .8s var(--motion-ease) both}
+html.motion-enhanced .hero-left h1{animation:premium-title-in 1.05s var(--motion-ease) .08s both}
+html.motion-enhanced .hero-left .roles{animation:premium-fade-up .8s var(--motion-ease) .18s both}
+html.motion-enhanced .hero-left .hero-copy{animation:premium-fade-up .85s var(--motion-ease) .25s both}
+html.motion-enhanced .hero-left .hero-buttons{animation:premium-fade-up .85s var(--motion-ease) .34s both}
+html.motion-enhanced .hero-left .socials{animation:premium-fade-up .85s var(--motion-ease) .42s both}
+html.motion-enhanced .hero-art .portrait-wrap{animation:premium-portrait-in 1.25s var(--motion-ease) .12s both}
+html.motion-enhanced .hero-art .code-window{animation:premium-float-in 1s var(--motion-ease) .32s both}
+html.motion-enhanced .hero-art .focus-card{animation:premium-float-in 1s var(--motion-ease) .44s both}
+@keyframes premium-fade-up{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@keyframes premium-title-in{from{opacity:0;translate:0 28px;filter:blur(9px);letter-spacing:.025em}to{opacity:1;translate:0 0;filter:blur(0);letter-spacing:inherit}}
+@keyframes premium-portrait-in{from{opacity:0;translate:0 36px;scale:.94;filter:blur(8px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+@keyframes premium-float-in{from{opacity:0;translate:0 18px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+/* Scroll-triggered reveals are only enabled after JS has registered observers. */
+.motion-reveal{opacity:0;translate:0 28px;filter:blur(5px);transition:opacity .8s var(--motion-ease),translate .8s var(--motion-ease),filter .8s var(--motion-ease);transition-delay:var(--motion-delay,0ms);will-change:opacity,translate,filter}
+.motion-reveal.is-inview{opacity:1;translate:0 0;filter:blur(0);will-change:auto}
+.motion-reveal.motion-scale{translate:0 12px;scale:.97}
+.motion-reveal.motion-scale.is-inview{translate:0 0;scale:1}
+.section-head h2 em{background:linear-gradient(100deg,#c8ff00 5%,#e7ff8c 42%,#a78bfa 90%);background-size:200% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:premium-gradient-flow 8s linear infinite}
+@keyframes premium-gradient-flow{to{background-position:200% center}}
+/* Rich hover feedback without competing with existing card tilt scripts. */
+.button,.contact-links a,.footer-email,.footer-social a,.footer-top,.nav a,.brand-mark{transition:color .3s ease,background-color .3s ease,border-color .3s ease,box-shadow .35s ease,filter .35s ease}
+.button{position:relative;isolation:isolate;overflow:hidden}
+.button::after{content:"";position:absolute;inset:-1px;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.24) 48%,transparent 70%);translate:-120% 0;transition:translate .75s var(--motion-ease);z-index:-1;pointer-events:none}
+.button:hover::after{translate:120% 0}
+.project,.cert-card,.certificate-card,.skill-logo-card,.recognition-grid>div,.about-visual,.contact-panel{position:relative;isolation:isolate;transition:border-color .35s ease,box-shadow .4s ease,background-color .35s ease}
+.project::before,.cert-card::before,.certificate-card::before,.skill-logo-card::before,.recognition-grid>div::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--motion-x,50%) var(--motion-y,50%),rgba(200,255,0,.12),transparent 58%);transition:opacity .35s ease;z-index:-1}
+.project:hover::before,.cert-card:hover::before,.certificate-card:hover::before,.skill-logo-card:hover::before,.recognition-grid>div:hover::before{opacity:1}
+.project:hover,.cert-card:hover,.certificate-card:hover,.skill-logo-card:hover,.recognition-grid>div:hover{border-color:rgba(200,255,0,.42);box-shadow:0 18px 48px rgba(0,0,0,.24),0 0 28px rgba(200,255,0,.07)}
+.contact-links a:hover,.footer-email:hover{box-shadow:0 10px 34px rgba(200,255,0,.09);border-color:rgba(200,255,0,.45)}
+.nav a::after{transition:width .35s var(--motion-ease),opacity .35s ease}
+.hero-art .globe{animation:premium-globe-breathe 8s ease-in-out infinite}
+@keyframes premium-globe-breathe{0%,100%{filter:brightness(.94) saturate(.95)}50%{filter:brightness(1.14) saturate(1.18)}}
+.hero-grid{animation:premium-grid-drift 34s linear infinite}
+@keyframes premium-grid-drift{from{background-position:0 0}to{background-position:72px 72px}}
+.motion-pointer-glow{position:fixed;width:300px;height:300px;left:0;top:0;border-radius:50%;pointer-events:none;z-index:0;opacity:0;background:radial-gradient(circle,rgba(167,139,250,.075),transparent 68%);translate:-50% -50%;transition:opacity .3s ease;will-change:transform}
+@media(hover:hover) and (pointer:fine){body.motion-pointer-active .motion-pointer-glow{opacity:1}}
+.site-footer{overflow:hidden}
+.footer-top:hover,.footer-social a:hover{transform:translateY(-4px) rotate(-5deg)}
+@media(max-width:760px){
+ html{scroll-padding-top:64px}
+ .motion-reveal{translate:0 18px;filter:blur(3px);transition-duration:.65s}
+ .motion-pointer-glow{display:none}
+ .hero-grid{animation-duration:52s}
+ .hero-art .globe{animation-duration:12s}
+ .button::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ #premium-scroll-progress{display:none}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+ .motion-reveal{opacity:1!important;translate:none!important;filter:none!important;scale:1!important}
+ .motion-pointer-glow{display:none!important}
+}
