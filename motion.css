@@ -2697,3 +2697,40 @@ body.portfolio-entered #about .orbit-node strong {
   body.portfolio-entered #about .orbit-runner,
   body.portfolio-entered #about .orbit-center:before {animation:none!important;}
 }
+
+
+/* Android mobile layout specificity override for the About orbit */
+@media screen and (max-width:760px) {
+  html.android-mobile-layout body.portfolio-entered #about .about-grid,
+  body.portfolio-entered #about .about-grid {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:none!important;
+    align-items:start!important;
+    gap:24px!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #about .about-visual.about-orbit-visual,
+  body.portfolio-entered #about .about-visual.about-orbit-visual {
+    display:block!important;
+    grid-area:auto!important;
+    width:min(100%,380px)!important;
+    max-width:380px!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:auto!important;
+    aspect-ratio:1!important;
+    margin:0 auto!important;
+    padding:0!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #about .about-text,
+  body.portfolio-entered #about .about-text {
+    grid-area:auto!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  html.android-mobile-layout body.portfolio-entered #about .about-visual.about-orbit-visual .orbit-scene,
+  body.portfolio-entered #about .about-visual.about-orbit-visual .orbit-scene {
+    width:100%!important;height:100%!important;
+  }
+}
