@@ -404,4 +404,12 @@ html body.portfolio-entered>main{
 @media (max-width:760px) {
   .project-grid { grid-template-columns:minmax(0,1fr); }
 }
+
+/* Fine alignment requested from the production screenshot: portrait + floating panels up 3px, stats strip down 2px. */
+@media (min-width:981px) {
+  #home.hero .hero-art > .portrait-wrap { transform: translate(-50%, -91px) !important; }
+  #home.hero .hero-art > .code-window { top: calc(1% - 3px) !important; }
+  #home.hero .hero-art > .focus-card { top: calc(39% - 3px) !important; }
+  #home.hero > .stats { bottom: 134px !important; }
+}
 </style></body></html>
