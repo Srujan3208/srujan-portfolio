@@ -2025,3 +2025,211 @@ body.portfolio-entered > footer.site-footer .footer-bottom .footer-top {
   body.portfolio-entered > footer.site-footer .footer-bottom > span:first-child { grid-area:copyright!important; }
   body.portfolio-entered > footer.site-footer .footer-bottom .footer-top { grid-area:top!important; }
 }
+
+
+/* FINAL UI POLISH: larger navigation targets, compact contact, one-line footer */
+body.portfolio-entered > header.topbar .nav a {
+  font-size:12px!important;
+  font-weight:600!important;
+  padding:11px 2px!important;
+  min-height:40px!important;
+  display:flex!important;
+  align-items:center!important;
+}
+body.portfolio-entered > header.topbar .top-actions button {
+  width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  border-radius:12px!important;font-size:16px!important;
+}
+body.portfolio-entered > header.topbar .brand-mark {
+  width:36px!important;height:36px!important;
+}
+body.portfolio-entered #contact.section {
+  padding-top:48px!important;
+  padding-bottom:48px!important;
+}
+body.portfolio-entered #contact .contact-panel {
+  padding:28px!important;
+  gap:20px!important;
+  grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr)!important;
+  align-items:center!important;
+}
+body.portfolio-entered #contact .contact-panel>div:first-child h2 {
+  font-size:clamp(34px,3.2vw,46px)!important;
+  line-height:1.08!important;
+  margin:12px 0 10px!important;
+}
+body.portfolio-entered #contact .contact-panel>div:first-child p {
+  margin:0 0 18px!important;
+  max-width:470px!important;
+  line-height:1.55!important;
+  font-size:13px!important;
+}
+body.portfolio-entered #contact .contact-links {
+  gap:8px!important;
+}
+body.portfolio-entered #contact .contact-links>a {
+  min-height:58px!important;
+  padding:10px 12px!important;
+  gap:11px!important;
+  border-radius:12px!important;
+}
+body.portfolio-entered #contact .contact-links>a>span {
+  width:32px!important;height:32px!important;min-width:32px!important;
+  display:grid!important;place-items:center!important;
+}
+body.portfolio-entered #contact .contact-links>a small,
+body.portfolio-entered #contact .contact-links .contact-location small {
+  font-size:8px!important;letter-spacing:1px!important;
+}
+body.portfolio-entered #contact .contact-links>a strong,
+body.portfolio-entered #contact .contact-links .contact-location strong {
+  font-size:11px!important;line-height:1.35!important;
+}
+body.portfolio-entered #contact .contact-location {
+  min-height:54px!important;padding:9px 12px!important;gap:11px!important;
+}
+body.portfolio-entered > footer.site-footer {
+  display:block!important;
+  padding:0 clamp(18px,4vw,54px)!important;
+  background:#070908!important;
+  border-top:1px solid rgba(200,255,0,.18)!important;
+}
+body.portfolio-entered > footer.site-footer .footer-main {
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:22px!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:76px!important;
+  padding:12px 0!important;
+}
+body.portfolio-entered > footer.site-footer .footer-identity {
+  display:flex!important;align-items:center!important;gap:10px!important;
+  flex:0 0 auto!important;
+}
+body.portfolio-entered > footer.site-footer .footer-identity .brand {
+  gap:8px!important;font-size:14px!important;
+}
+body.portfolio-entered > footer.site-footer .footer-identity .brand-mark {
+  width:30px!important;height:30px!important;border-radius:8px!important;font-size:14px!important;
+}
+body.portfolio-entered > footer.site-footer .footer-note { display:none!important; }
+body.portfolio-entered > footer.site-footer .footer-email {
+  display:flex!important;align-items:center!important;
+  width:auto!important;min-width:0!important;
+  flex:0 1 auto!important;
+  padding:8px 12px!important;gap:9px!important;
+  border:0!important;border-radius:9px!important;
+  background:rgba(255,255,255,.035)!important;
+}
+body.portfolio-entered > footer.site-footer .footer-email-icon {
+  width:28px!important;height:28px!important;flex-basis:28px!important;
+  border-radius:8px!important;font-size:13px!important;
+}
+body.portfolio-entered > footer.site-footer .footer-email small { display:none!important; }
+body.portfolio-entered > footer.site-footer .footer-email strong {
+  font-size:11px!important;white-space:nowrap!important;
+}
+body.portfolio-entered > footer.site-footer .footer-arrow { font-size:14px!important; }
+body.portfolio-entered > footer.site-footer .footer-social {
+  flex:0 0 auto!important;gap:7px!important;
+}
+body.portfolio-entered > footer.site-footer .footer-social-label { display:none!important; }
+body.portfolio-entered > footer.site-footer .footer-social a {
+  width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
+  font-size:10px!important;
+}
+body.portfolio-entered > footer.site-footer .footer-bottom {
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  width:100%!important;max-width:none!important;
+  min-height:38px!important;
+  padding:8px 0 10px!important;
+  border-top:1px solid rgba(255,255,255,.07)!important;
+  font-size:9px!important;
+}
+body.portfolio-entered > footer.site-footer .footer-mantra { display:none!important; }
+body.portfolio-entered > footer.site-footer .footer-top {
+  flex:0 0 auto!important;font-size:9px!important;
+}
+@media screen and (min-width:761px) and (max-width:980px) {
+  body.portfolio-entered > header.topbar .nav { gap:clamp(5px,1vw,10px)!important; }
+  body.portfolio-entered > header.topbar .nav a { font-size:10px!important;padding-inline:1px!important; }
+  body.portfolio-entered #contact .contact-panel {
+    grid-template-columns:minmax(0,1fr) minmax(260px,.9fr)!important;
+    padding:22px!important;gap:15px!important;
+  }
+}
+@media screen and (max-width:760px) {
+  body.portfolio-entered > header.topbar .nav { gap:2px!important; }
+  body.portfolio-entered > header.topbar .nav a {
+    font-size:clamp(7.5px,2vw,9px)!important;
+    font-weight:650!important;
+    padding:9px 0!important;
+    min-height:36px!important;
+  }
+  body.portfolio-entered > header.topbar .top-actions button {
+    width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+  }
+  body.portfolio-entered #contact.section {
+    padding:38px 14px!important;
+  }
+  body.portfolio-entered #contact .contact-panel {
+    grid-template-columns:minmax(0,1fr)!important;
+    padding:20px!important;gap:18px!important;
+  }
+  body.portfolio-entered #contact .contact-panel>div:first-child h2 {
+    font-size:clamp(30px,8vw,38px)!important;
+    margin:9px 0!important;
+  }
+  body.portfolio-entered #contact .contact-panel>div:first-child p {
+    font-size:12px!important;margin-bottom:13px!important;
+  }
+  body.portfolio-entered #contact .contact-links { gap:7px!important; }
+  body.portfolio-entered #contact .contact-links>a {
+    min-height:52px!important;padding:8px 10px!important;
+  }
+  body.portfolio-entered #contact .contact-location { min-height:48px!important; }
+  body.portfolio-entered > footer.site-footer { padding:0 12px!important; }
+  body.portfolio-entered > footer.site-footer .footer-main {
+    min-height:58px!important;gap:7px!important;padding:9px 0!important;
+  }
+  body.portfolio-entered > footer.site-footer .footer-identity .brand {
+    font-size:11px!important;gap:5px!important;
+  }
+  body.portfolio-entered > footer.site-footer .footer-identity .brand-mark {
+    width:25px!important;height:25px!important;font-size:12px!important;
+  }
+  body.portfolio-entered > footer.site-footer .footer-email {
+    padding:5px 6px!important;gap:5px!important;background:transparent!important;
+  }
+  body.portfolio-entered > footer.site-footer .footer-email-icon {
+    width:23px!important;height:23px!important;min-width:23px!important;flex-basis:23px!important;
+    font-size:11px!important;
+  }
+  body.portfolio-entered > footer.site-footer .footer-email strong {
+    font-size:clamp(8px,2.4vw,10px)!important;
+  }
+  body.portfolio-entered > footer.site-footer .footer-arrow { display:none!important; }
+  body.portfolio-entered > footer.site-footer .footer-social { gap:4px!important; }
+  body.portfolio-entered > footer.site-footer .footer-social a {
+    width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;
+    font-size:9px!important;
+  }
+  body.portfolio-entered > footer.site-footer .footer-bottom {
+    min-height:30px!important;padding:6px 0 8px!important;font-size:8px!important;
+  }
+  body.portfolio-entered > footer.site-footer .footer-top { font-size:8px!important; }
+}
+@media screen and (max-width:360px) {
+  body.portfolio-entered > footer.site-footer .footer-email strong { font-size:8px!important; }
+  body.portfolio-entered > footer.site-footer .footer-identity .brand { font-size:10px!important; }
+  body.portfolio-entered > footer.site-footer .footer-social a {
+    width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;
+  }
+}
