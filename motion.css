@@ -2343,3 +2343,38 @@ body.portfolio-entered > footer.site-footer .footer-bottom {display:none!importa
     width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
   }
 }
+
+
+/* Compact contact on phones: two-column contact tiles instead of a tall stack */
+@media screen and (max-width:760px) {
+  body.portfolio-entered #contact .contact-panel {
+    padding:18px!important;
+    gap:14px!important;
+  }
+  body.portfolio-entered #contact .contact-links {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;
+    align-items:stretch!important;
+  }
+  body.portfolio-entered #contact .contact-links>a {
+    box-sizing:border-box!important;
+    min-width:0!important;
+    min-height:54px!important;
+    padding:8px!important;
+    gap:7px!important;
+  }
+  body.portfolio-entered #contact .contact-links>a>span {
+    width:26px!important;height:26px!important;min-width:26px!important;
+    font-size:11px!important;
+  }
+  body.portfolio-entered #contact .contact-links>a>div {min-width:0!important;}
+  body.portfolio-entered #contact .contact-links>a strong {
+    font-size:9px!important;overflow-wrap:anywhere!important;
+  }
+  body.portfolio-entered #contact .contact-links>a small {font-size:7px!important;}
+  body.portfolio-entered #contact .contact-links .contact-location {
+    grid-column:1 / -1!important;
+    min-height:44px!important;padding:7px 9px!important;
+  }
+}
