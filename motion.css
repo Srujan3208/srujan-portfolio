@@ -3523,3 +3523,44 @@ html body #about .about-grid > .about-visual .about-photo {
   }
   html body.portfolio-entered #home .scroll-hint {display:none!important;}
 }
+
+
+/* DESKTOP VISUAL FIX — deliberately overlap Current Focus behind the portrait.
+   High-specificity selectors override legacy #home/.focus-card !important rules. */
+@media screen and (min-width:981px) {
+  html body.portfolio-entered #home.hero .hero-art > .focus-card.glass {
+    position:absolute!important;
+    top:24%!important;
+    right:4%!important;
+    left:auto!important;
+    bottom:auto!important;
+    width:60%!important;
+    max-width:350px!important;
+    min-height:190px!important;
+    padding:18px 18px 16px!important;
+    z-index:1!important;
+    opacity:.82!important;
+    transform:translateZ(-1px)!important;
+    border-color:rgba(200,255,0,.22)!important;
+    background:linear-gradient(145deg,rgba(20,25,14,.88),rgba(5,9,7,.90))!important;
+    box-shadow:0 12px 38px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035)!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .focus-card.glass .card-label,
+  html body.portfolio-entered #home.hero .hero-art > .focus-card.glass a {
+    position:relative!important;
+    z-index:1!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .portrait-wrap {
+    width:min(82%,450px)!important;
+    height:96%!important;
+    max-height:590px!important;
+    z-index:5!important;
+    transform:translateX(-50%) translateZ(28px)!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .code-window.glass {
+    top:4%!important;
+    left:-3%!important;
+    right:auto!important;
+    z-index:3!important;
+  }
+}
