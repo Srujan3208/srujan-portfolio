@@ -3671,3 +3671,95 @@ html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
     will-change:auto!important;
   }
 }
+
+
+/* HERO COMPOSITION + ORBIT ANIMATION REPAIR
+   Keep decorative rings contained, but do not clip the code/focus UI or portrait.
+   The previous !important static rotate declaration prevented the keyframes
+   from taking control of the independent CSS rotate property. */
+@media screen and (min-width:981px) {
+  html body.portfolio-entered #home.hero .hero-art {
+    overflow:visible!important;
+    clip-path:none!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .code-window.glass {
+    top:3%!important;
+    left:1%!important;
+    right:auto!important;
+    width:48%!important;
+    max-width:290px!important;
+    z-index:6!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .focus-card.glass {
+    top:13%!important;
+    right:0!important;
+    left:auto!important;
+    bottom:auto!important;
+    width:43%!important;
+    max-width:300px!important;
+    min-height:0!important;
+    z-index:6!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .portrait-wrap {
+    left:54%!important;
+    width:min(72%,410px)!important;
+    height:94%!important;
+    max-height:570px!important;
+    z-index:5!important;
+  }
+}
+html body.portfolio-entered #home.hero .hero-art > .orbit,
+html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+  rotate:0deg;
+  animation-duration:26s!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  animation-fill-mode:both!important;
+  transform-origin:50% 50%!important;
+  will-change:transform,rotate;
+}
+html body.portfolio-entered #home.hero .hero-art > .orbit {
+  animation-name:hero-orbit-rotation!important;
+}
+html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+  animation-name:hero-orbit-rotation-reverse!important;
+  animation-duration:19s!important;
+}
+@keyframes hero-orbit-rotation {
+  from { rotate:0deg; }
+  to { rotate:360deg; }
+}
+@keyframes hero-orbit-rotation-reverse {
+  from { rotate:0deg; }
+  to { rotate:-360deg; }
+}
+@media screen and (max-width:980px) {
+  html body.portfolio-entered #home.hero .hero-art {
+    overflow:hidden!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .code-window.glass {
+    top:2%!important;
+    left:2%!important;
+    right:auto!important;
+    max-width:min(52%,260px)!important;
+    z-index:4!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .focus-card.glass {
+    top:12%!important;
+    right:2%!important;
+    left:auto!important;
+    bottom:auto!important;
+    width:min(46%,270px)!important;
+    z-index:4!important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body.portfolio-entered #home.hero .hero-art > .orbit,
+  html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+    animation:none!important;
+    rotate:0deg!important;
+    will-change:auto!important;
+  }
+}
