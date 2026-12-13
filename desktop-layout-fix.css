@@ -1,0 +1,185 @@
+/* Desktop composition correction: keep floating focus panel behind portrait. */
+@media(min-width:981px){
+ body.portfolio-entered #home.hero .hero-art{isolation:isolate!important;overflow:visible!important}
+ body.portfolio-entered #home.hero .hero-art>.code-window.glass{z-index:3!important}
+ body.portfolio-entered #home.hero .hero-art>.focus-card.glass{
+  z-index:2!important;right:0!important;top:13%!important;
+  opacity:.94!important;filter:saturate(.92)!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.portrait-wrap{
+  z-index:5!important;position:absolute!important;
+ }
+}
+/* Footer is a real full-width section after main content, never clipped or collapsed. */
+body.portfolio-entered>footer.site-footer{
+ position:relative!important;display:block!important;
+ width:100%!important;min-height:150px!important;height:auto!important;
+ max-height:none!important;visibility:visible!important;opacity:1!important;
+ overflow:visible!important;clear:both!important;z-index:2!important;
+ margin:0!important;padding:0 clamp(24px,6vw,92px)!important;
+ box-sizing:border-box!important;
+}
+body.portfolio-entered>footer.site-footer>.footer-main{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(280px,1fr) auto!important;
+ align-items:center!important;gap:28px!important;
+ width:100%!important;min-height:150px!important;height:auto!important;
+ max-height:none!important;padding:32px 0!important;
+ visibility:visible!important;opacity:1!important;
+}
+body.portfolio-entered>footer.site-footer .footer-identity,
+body.portfolio-entered>footer.site-footer .footer-email,
+body.portfolio-entered>footer.site-footer .footer-social,
+body.portfolio-entered>footer.site-footer .footer-copyright,
+body.portfolio-entered>footer.site-footer .footer-top{
+ visibility:visible!important;opacity:1!important;
+}
+@media(max-width:980px){
+ body.portfolio-entered>footer.site-footer{padding:0 22px!important}
+ body.portfolio-entered>footer.site-footer>.footer-main{
+  grid-template-columns:minmax(0,1fr) auto!important;
+  gap:18px!important;min-height:0!important;padding:26px 0!important;
+ }
+ body.portfolio-entered>footer.site-footer .footer-email{grid-column:1/-1!important}
+}
+@media(max-width:760px){
+ body.portfolio-entered>footer.site-footer>.footer-main{grid-template-columns:minmax(0,1fr) auto!important}
+}
+
+
+/* Lift the Current Focus panel slightly higher while keeping it behind the portrait. */
+body.portfolio-entered #home.hero .hero-art>.focus-card.glass{
+ top:8%!important;
+}
+@media(min-width:981px){
+ body.portfolio-entered #home.hero .hero-art>.focus-card.glass{top:8%!important}
+}
+
+
+/* Desktop hero refinement: readable code card + focus panel behind the portrait. */
+@media (min-width:981px){
+ body.portfolio-entered #home.hero .hero-art{
+  isolation:isolate!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.portrait-wrap{
+  z-index:12!important;
+  isolation:isolate!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.portrait-wrap .portrait{
+  position:relative!important;z-index:12!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.focus-card.glass{
+  top:3%!important;
+  right:-1%!important;
+  left:auto!important;
+  width:clamp(245px,22vw,330px)!important;
+  max-width:330px!important;
+  padding:17px 19px!important;
+  z-index:1!important;
+  opacity:.9!important;
+  transform:scale(.94)!important;
+  transform-origin:top right!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.code-window.glass{
+  top:2%!important;
+  left:-1%!important;
+  right:auto!important;
+  width:clamp(270px,25vw,370px)!important;
+  max-width:370px!important;
+  min-height:0!important;
+  padding:15px 17px!important;
+  z-index:3!important;
+  transform:scale(1)!important;
+  transform-origin:top left!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.code-window.glass pre{
+  font-size:clamp(10px,.82vw,12px)!important;
+  line-height:1.65!important;
+  white-space:pre-wrap!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.code-window.glass .window-dots{
+  margin-bottom:10px!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.focus-card.glass .card-label{
+  font-size:10px!important;letter-spacing:1.5px!important;
+  margin-bottom:10px!important;
+ }
+ body.portfolio-entered #home.hero .hero-art>.focus-card.glass a{
+  font-size:12px!important;line-height:1.5!important;
+  padding:7px 0!important;
+ }
+}
+
+/* Desktop hero alignment and stable footer layout. */
+@media(min-width:981px){
+ #home.hero .hero-art{position:relative!important;isolation:isolate!important}
+ #home.hero .hero-art>.code-window.glass{left:calc(-1% - 3px)!important;transform:translateX(-3px)!important;z-index:4!important;width:clamp(285px,26vw,380px)!important;padding:16px 18px!important}
+ #home.hero .hero-art>.code-window.glass pre{font-size:clamp(11px,.9vw,13px)!important;line-height:1.7!important}
+ #home.hero .hero-art>.focus-card.glass{right:calc(-1% + 5px)!important;transform:translateX(5px)!important;top:3%!important;z-index:2!important;width:clamp(245px,22vw,330px)!important}
+ #home.hero .hero-art>.portrait-wrap{position:absolute!important;z-index:10!important;isolation:isolate!important}
+ #home.hero .hero-art>.portrait-wrap>.portrait{position:relative!important;z-index:10!important}
+}
+body>footer.site-footer{display:block!important;position:relative!important;float:none!important;clear:both!important;width:100%!important;height:auto!important;min-height:150px!important;max-height:none!important;margin:0!important;padding:0 clamp(24px,6vw,92px)!important;overflow:visible!important;visibility:visible!important;opacity:1!important;box-sizing:border-box!important;border-top:1px solid rgba(200,255,0,.18)!important;background:linear-gradient(180deg,#090c0b 0%,#050706 100%)!important}
+body>footer.site-footer>.footer-main{display:grid!important;grid-template-columns:minmax(190px,1fr) minmax(260px,1.2fr) auto auto!important;grid-template-areas:"identity email social top" "copyright email social top"!important;align-items:center!important;justify-items:stretch!important;gap:10px 24px!important;width:100%!important;max-width:1480px!important;min-height:150px!important;margin:0 auto!important;padding:28px 0!important;box-sizing:border-box!important}
+body>footer.site-footer .footer-identity{grid-area:identity!important;min-width:0!important}body>footer.site-footer .footer-email{grid-area:email!important;min-width:0!important}body>footer.site-footer .footer-social{grid-area:social!important;display:flex!important;gap:10px!important;justify-self:end!important}body>footer.site-footer .footer-copyright{grid-area:copyright!important;justify-self:start!important}
+body>footer.site-footer .footer-top{grid-area:top!important;display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;border:1px solid rgba(200,255,0,.35)!important;border-radius:50%!important;color:#c8ff00!important;background:rgba(200,255,0,.07)!important;text-decoration:none!important;font-size:21px!important;transition:transform .25s ease,background .25s ease,box-shadow .25s ease!important}
+body>footer.site-footer .footer-top:hover{transform:translateY(-4px)!important;background:rgba(200,255,0,.15)!important;box-shadow:0 0 22px rgba(200,255,0,.18)!important}
+.button::after{pointer-events:none!important}
+@media(max-width:980px){body>footer.site-footer{padding:0 22px!important}body>footer.site-footer>.footer-main{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"identity top" "email email" "social copyright"!important;gap:18px!important;min-height:0!important;padding:25px 0!important}body>footer.site-footer .footer-social{justify-self:start!important}body>footer.site-footer .footer-copyright{justify-self:end!important;align-self:center!important}}
+@media(max-width:420px){body>footer.site-footer{padding:0 16px!important}body>footer.site-footer>.footer-main{gap:14px!important}}
+
+/* DESKTOP PORTRAIT CLEARANCE FIX — cards must stay outside the face silhouette. */
+@media screen and (min-width:981px){
+ html body #home.hero .hero-art{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+ }
+ html body #home.hero .hero-art>.portrait-wrap{
+  position:absolute!important;
+  left:50%!important;
+  bottom:0!important;
+  width:min(58%,390px)!important;
+  height:92%!important;
+  z-index:30!important;
+  isolation:isolate!important;
+  pointer-events:none!important;
+ }
+ html body #home.hero .hero-art>.portrait-wrap>.portrait{
+  position:relative!important;
+  z-index:31!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:bottom center!important;
+ }
+ html body #home.hero .hero-art>.code-window.glass{
+  left:-8%!important;
+  right:auto!important;
+  top:5%!important;
+  width:clamp(230px,19vw,285px)!important;
+  max-width:285px!important;
+  padding:14px 16px!important;
+  transform:rotate(-3deg)!important;
+  transform-origin:top left!important;
+  z-index:4!important;
+ }
+ html body #home.hero .hero-art>.code-window.glass pre{
+  font-size:clamp(10px,.78vw,12px)!important;
+  line-height:1.65!important;
+ }
+ html body #home.hero .hero-art>.focus-card.glass{
+  left:auto!important;
+  right:-9%!important;
+  top:8%!important;
+  width:clamp(210px,17vw,250px)!important;
+  max-width:250px!important;
+  padding:14px 16px!important;
+  transform:rotate(2deg)!important;
+  transform-origin:top right!important;
+  z-index:3!important;
+ }
+ html body #home.hero .hero-art>.focus-card.glass .card-label{font-size:10px!important;margin-bottom:10px!important}
+ html body #home.hero .hero-art>.focus-card.glass a{font-size:11px!important;padding:8px 0!important}
+}
+/* Keep portrait clear even if older motion rules toggle the entered class. */
