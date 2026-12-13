@@ -872,3 +872,64 @@ html.android-mobile-layout #home .hero-left{
   html.android-mobile-layout body.portfolio-entered #about .about-text p,
   body.portfolio-entered #about .about-text p { font-size:7px!important; }
 }
+
+
+/* DESKTOP LAYOUT REPAIR — prevent the cursor glow from becoming a 350px spacer */
+@media screen and (min-width:761px) {
+  html, body { margin:0!important; padding:0!important; }
+  body.portfolio-entered > .cursor-glow,
+  body.portfolio-entered .cursor-glow {
+    position:fixed!important;
+    width:350px!important; height:350px!important;
+    top:0!important; left:0!important;
+    z-index:0!important; pointer-events:none!important;
+  }
+  body.portfolio-entered > main {
+    display:block!important;
+    position:relative!important;
+    top:0!important; margin:0!important; padding:0!important;
+  }
+  body.portfolio-entered > header.topbar {
+    position:fixed!important; top:0!important; left:0!important; right:0!important;
+    width:100%!important; height:76px!important; min-height:76px!important;
+    margin:0!important; z-index:2147483647!important;
+  }
+  body.portfolio-entered #home.hero {
+    box-sizing:border-box!important;
+    width:100%!important; max-width:none!important;
+    min-height:calc(100svh - 76px)!important;
+    height:auto!important;
+    margin:0!important;
+    padding:clamp(90px,11vh,132px) clamp(48px,6vw,96px) 112px!important;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+    grid-template-areas:"intro art" "stats stats"!important;
+    grid-template-rows:minmax(0,1fr) auto!important;
+    align-items:center!important; align-content:stretch!important;
+    column-gap:clamp(28px,4vw,64px)!important; row-gap:0!important;
+  }
+  body.portfolio-entered #home .hero-left {
+    grid-area:intro!important; width:100%!important; max-width:650px!important;
+    align-self:center!important; margin:0!important; padding:0!important;
+  }
+  body.portfolio-entered #home .hero-art {
+    grid-area:art!important; width:100%!important;
+    height:min(66vh,600px)!important; min-height:440px!important; max-height:600px!important;
+    align-self:center!important; margin:0!important;
+  }
+  body.portfolio-entered #home>.stats {
+    grid-area:stats!important; position:relative!important;
+    left:auto!important; right:auto!important; bottom:auto!important;
+    justify-self:center!important; align-self:end!important;
+    width:min(620px,68%)!important; margin:18px auto 0!important;
+  }
+  body.portfolio-entered #home .scroll-hint {
+    position:absolute!important; right:6%!important; bottom:28px!important;
+  }
+  body.portfolio-entered main section[id] { scroll-margin-top:90px!important; }
+}
+@media screen and (min-width:1101px) {
+  body.portfolio-entered #about .about-grid {
+    grid-template-columns:minmax(280px,.9fr) minmax(360px,1fr) minmax(220px,.72fr)!important;
+    gap:clamp(28px,3vw,48px)!important;
+  }
+}
