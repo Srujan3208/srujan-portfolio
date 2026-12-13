@@ -1428,3 +1428,174 @@ html.android-mobile-layout #home .hero-left{
     max-height:225px!important;
   }
 }
+
+
+/* REFERENCE COMPOSITION: portrait on the left, both info panels on its right;
+   compact two-row expanded navigation instead of the mobile hamburger drawer. */
+@media screen and (max-width:980px) {
+  body.portfolio-entered > header.topbar {
+    box-sizing:border-box!important;
+    position:fixed!important; inset:0 0 auto 0!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:36px 38px!important;
+    align-items:center!important;
+    column-gap:8px!important; row-gap:0!important;
+    width:100%!important; height:78px!important; min-height:78px!important;
+    padding:3px 12px 2px!important;
+    z-index:2147483647!important;
+    overflow:visible!important;
+  }
+  body.portfolio-entered > header.topbar .brand {
+    grid-column:1!important; grid-row:1!important;
+    min-width:0!important; justify-self:start!important;
+    font-size:12px!important;
+  }
+  body.portfolio-entered > header.topbar .top-actions {
+    grid-column:2!important; grid-row:1!important;
+    display:flex!important; align-items:center!important;
+    gap:5px!important; justify-self:end!important;
+  }
+  body.portfolio-entered > header.topbar .menu-btn { display:none!important; }
+  body.portfolio-entered > header.topbar #themeToggle {
+    display:flex!important; width:27px!important; height:27px!important;
+    min-width:27px!important; padding:0!important;
+  }
+  body.portfolio-entered > header.topbar .nav {
+    grid-column:1 / -1!important; grid-row:2!important;
+    display:flex!important; position:static!important;
+    visibility:visible!important; opacity:1!important;
+    width:100%!important; height:38px!important; min-height:38px!important;
+    margin:0!important; padding:0 0 2px!important;
+    align-items:center!important; justify-content:space-between!important;
+    flex-wrap:nowrap!important; gap:clamp(3px,1.2vw,10px)!important;
+    overflow:visible!important; transform:none!important;
+    background:transparent!important; border:0!important; box-shadow:none!important;
+  }
+  body.portfolio-entered > header.topbar .nav a {
+    display:block!important; flex:0 1 auto!important;
+    min-width:0!important; white-space:nowrap!important;
+    padding:7px 1px!important; margin:0!important;
+    font-size:clamp(7px,1.22vw,10px)!important;
+    line-height:1!important; letter-spacing:0!important;
+    opacity:1!important; visibility:visible!important;
+  }
+  body.portfolio-entered #home.hero {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"intro" "art" "stats"!important;
+    grid-template-rows:auto 340px auto!important;
+    min-height:0!important; height:auto!important;
+    padding:96px clamp(14px,3vw,24px) 24px!important;
+    gap:14px!important; overflow:visible!important;
+  }
+  body.portfolio-entered #home .hero-left {
+    grid-area:intro!important; width:100%!important; max-width:760px!important;
+    align-self:start!important; justify-self:start!important;
+  }
+  body.portfolio-entered #home .hero-left h1 {
+    font-size:clamp(42px,7vw,62px)!important; line-height:.98!important;
+    margin:0 0 8px!important;
+  }
+  body.portfolio-entered #home .hero-copy {
+    max-width:720px!important; font-size:clamp(12px,1.7vw,15px)!important;
+    line-height:1.65!important;
+  }
+  body.portfolio-entered #home .hero-art {
+    grid-area:art!important; position:relative!important;
+    display:block!important; width:100%!important;
+    height:340px!important; min-height:340px!important; max-height:340px!important;
+    margin:0!important; overflow:visible!important; isolation:isolate!important;
+  }
+  body.portfolio-entered #home .hero-art .globe {
+    width:280px!important; height:280px!important;
+    left:27%!important; top:36px!important; transform:translateX(-50%)!important;
+  }
+  body.portfolio-entered #home .hero-art .orbit {
+    width:62%!important; left:18%!important; top:54%!important;
+  }
+  body.portfolio-entered #home .hero-art .portrait-wrap {
+    position:absolute!important; left:0!important; right:auto!important;
+    bottom:0!important; top:auto!important;
+    width:47%!important; max-width:47%!important;
+    height:300px!important; max-height:300px!important;
+    display:flex!important; align-items:flex-end!important; justify-content:center!important;
+    transform:none!important; z-index:4!important; pointer-events:none!important;
+  }
+  body.portfolio-entered #home .hero-art .portrait {
+    display:block!important; width:auto!important; height:100%!important;
+    max-width:100%!important; object-fit:contain!important;
+    object-position:center bottom!important;
+  }
+  body.portfolio-entered #home .hero-art .code-window,
+  body.portfolio-entered #home .hero-art .focus-card {
+    display:block!important; position:absolute!important;
+    left:auto!important; right:0!important;
+    width:50%!important; max-width:50%!important;
+    box-sizing:border-box!important; padding:11px!important;
+    border:1px solid rgba(200,255,0,.28)!important;
+    border-radius:12px!important;
+    background:linear-gradient(145deg,rgba(23,29,17,.94),rgba(7,10,8,.95))!important;
+    backdrop-filter:blur(12px)!important;
+    box-shadow:0 8px 24px rgba(0,0,0,.32),0 0 16px rgba(200,255,0,.07)!important;
+    transform:none!important; z-index:3!important;
+    opacity:1!important; visibility:visible!important;
+  }
+  body.portfolio-entered #home .hero-art .code-window {
+    top:4px!important; min-height:132px!important;
+  }
+  body.portfolio-entered #home .hero-art .focus-card {
+    top:auto!important; bottom:4px!important; min-height:144px!important;
+  }
+  body.portfolio-entered #home .hero-art .code-window pre {
+    font:clamp(6px,1vw,8px)/1.55 monospace!important;
+    white-space:pre-wrap!important; overflow-wrap:anywhere!important;
+  }
+  body.portfolio-entered #home .hero-art .focus-card .card-label {
+    font-size:clamp(7px,1vw,9px)!important; margin-bottom:7px!important;
+  }
+  body.portfolio-entered #home .hero-art .focus-card a {
+    display:flex!important; justify-content:space-between!important;
+    font-size:clamp(7px,1vw,9px)!important; line-height:1.25!important;
+    padding:5px 0!important;
+  }
+  body.portfolio-entered #home>.stats {
+    grid-area:stats!important; position:relative!important; inset:auto!important;
+    width:100%!important; max-width:none!important; margin:0!important;
+    justify-self:stretch!important; align-self:start!important; transform:none!important;
+  }
+}
+@media screen and (max-width:430px) {
+  body.portfolio-entered > header.topbar {
+    grid-template-rows:34px 38px!important; height:76px!important; min-height:76px!important;
+    padding-inline:9px!important;
+  }
+  body.portfolio-entered > header.topbar .nav { gap:3px!important; }
+  body.portfolio-entered > header.topbar .nav a {
+    font-size:clamp(6.5px,1.8vw,8px)!important;
+    padding-inline:0!important;
+  }
+  body.portfolio-entered #home.hero {
+    padding:90px 12px 20px!important;
+    grid-template-rows:auto 320px auto!important;
+    gap:12px!important;
+  }
+  body.portfolio-entered #home .hero-art {
+    height:320px!important; min-height:320px!important; max-height:320px!important;
+  }
+  body.portfolio-entered #home .hero-art .portrait-wrap {
+    width:45%!important; max-width:45%!important; height:270px!important; max-height:270px!important;
+  }
+  body.portfolio-entered #home .hero-art .code-window {
+    width:52%!important; max-width:52%!important; min-height:124px!important;
+    padding:8px!important;
+  }
+  body.portfolio-entered #home .hero-art .focus-card {
+    width:52%!important; max-width:52%!important; min-height:140px!important;
+    padding:8px!important;
+  }
+  body.portfolio-entered #home .hero-art .code-window pre {
+    font-size:6.2px!important; line-height:1.45!important;
+  }
+  body.portfolio-entered #home .hero-art .focus-card .card-label,
+  body.portfolio-entered #home .hero-art .focus-card a { font-size:6.8px!important; }
+}
