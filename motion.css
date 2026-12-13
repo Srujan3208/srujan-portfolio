@@ -2806,3 +2806,11 @@ body.portfolio-entered #about .orbit-node strong {
   body.portfolio-entered #about .about-text {grid-area:copy!important;min-width:0!important;width:100%!important;}
   body.portfolio-entered #about .about-orbit {display:none!important;}
 }
+
+/* Override the earlier orbit-card hide rule with the intended desktop third column */
+@media screen and (min-width:761px) {
+  body.portfolio-entered #about .about-grid > .about-orbit {display:grid!important;}
+}
+@media screen and (max-width:760px) {
+  body.portfolio-entered #about .about-grid > .about-orbit {display:none!important;}
+}
