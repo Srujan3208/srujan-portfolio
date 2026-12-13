@@ -2777,3 +2777,8 @@ body:before{
  }
 }
 @media(prefers-reduced-motion:reduce){#site-loader:before{animation:none!important}}
+
+
+/* Reliable local vector rendering for the Grok toolkit mark. */
+.skill-grid .skill-logo.grok-logo svg{display:block;width:29px;height:29px;color:#f4f7ff}
+@media(max-width:760px){.skill-grid .skill-logo.grok-logo svg{width:25px;height:25px}}
