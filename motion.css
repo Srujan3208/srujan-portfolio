@@ -3908,3 +3908,46 @@ html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
     animation:hero-ring-spin-counterclockwise 14s linear infinite!important;
   }
 }
+
+
+/* SINGLE AUTHORITATIVE HERO RING MOTION — supersedes earlier experimental keyframes.
+   Rotate each tilted ring's plane around the portrait's vertical axis. The asymmetric
+   highlights and attached light nodes make the movement visibly continuous on mobile. */
+html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-a {
+  display:block!important;
+  opacity:1!important;
+  visibility:visible!important;
+  animation:hero-ring-orbit-a 9s linear 0s infinite!important;
+  animation-play-state:running!important;
+  transform-origin:50% 50%!important;
+  transform-style:preserve-3d!important;
+  backface-visibility:visible!important;
+  will-change:transform!important;
+}
+html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+  display:block!important;
+  opacity:1!important;
+  visibility:visible!important;
+  animation:hero-ring-orbit-b 13s linear 0s infinite!important;
+  animation-play-state:running!important;
+  transform-origin:50% 50%!important;
+  transform-style:preserve-3d!important;
+  backface-visibility:visible!important;
+  will-change:transform!important;
+}
+@keyframes hero-ring-orbit-a {
+  0% { transform:translate(-50%,-50%) rotateX(67deg) rotateY(0deg) rotateZ(-12deg); }
+  100% { transform:translate(-50%,-50%) rotateX(67deg) rotateY(360deg) rotateZ(-12deg); }
+}
+@keyframes hero-ring-orbit-b {
+  0% { transform:translate(-50%,-50%) rotateX(74deg) rotateY(360deg) rotateZ(18deg); }
+  100% { transform:translate(-50%,-50%) rotateX(74deg) rotateY(0deg) rotateZ(18deg); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-a {
+    animation:hero-ring-orbit-a 9s linear 0s infinite!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+    animation:hero-ring-orbit-b 13s linear 0s infinite!important;
+  }
+}
