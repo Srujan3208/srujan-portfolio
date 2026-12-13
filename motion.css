@@ -1599,3 +1599,102 @@ html.android-mobile-layout #home .hero-left{
   body.portfolio-entered #home .hero-art .focus-card .card-label,
   body.portfolio-entered #home .hero-art .focus-card a { font-size:6.8px!important; }
 }
+
+
+/* FOOTER REBUILD — balanced alignment, no overflowing or orphaned footer items */
+body.portfolio-entered > footer {
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto!important;
+  grid-template-areas:"contact brand motto social"!important;
+  align-items:center!important;
+  justify-items:stretch!important;
+  gap:18px 28px!important;
+  width:100%!important;
+  max-width:1480px!important;
+  margin:0 auto!important;
+  padding:28px clamp(18px,6vw,88px)!important;
+  min-height:104px!important;
+  overflow:visible!important;
+  border-top:1px solid rgba(200,255,0,.14)!important;
+  background:#050606!important;
+  text-align:left!important;
+}
+body.portfolio-entered > footer .footer-contact {
+  grid-area:contact!important;
+  width:auto!important; max-width:100%!important;
+  margin:0!important; text-align:left!important;
+  min-width:0!important;
+}
+body.portfolio-entered > footer .footer-contact a {
+  display:inline-block!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+  font-size:clamp(10px,1vw,12px)!important;
+}
+body.portfolio-entered > footer > .brand {
+  grid-area:brand!important;
+  justify-self:center!important;
+  width:max-content!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+body.portfolio-entered > footer > div:not(.footer-contact):not(.footer-social) {
+  grid-area:motto!important;
+  width:auto!important;
+  margin:0!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  font-size:clamp(9px,.9vw,11px)!important;
+}
+body.portfolio-entered > footer .footer-social {
+  grid-area:social!important;
+  display:flex!important;
+  justify-self:end!important;
+  align-items:center!important;
+  gap:14px!important;
+  width:auto!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+body.portfolio-entered > footer .footer-social a {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:22px!important;
+  min-height:22px!important;
+}
+@media screen and (max-width:760px) {
+  body.portfolio-entered > footer {
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"brand social" "contact contact" "motto motto"!important;
+    gap:13px 16px!important;
+    min-height:0!important;
+    padding:22px 18px 26px!important;
+    text-align:left!important;
+  }
+  body.portfolio-entered > footer > .brand {
+    justify-self:start!important;
+  }
+  body.portfolio-entered > footer .footer-contact {
+    justify-self:start!important;
+    text-align:left!important;
+  }
+  body.portfolio-entered > footer > div:not(.footer-contact):not(.footer-social) {
+    justify-self:start!important;
+    text-align:left!important;
+    white-space:normal!important;
+  }
+  body.portfolio-entered > footer .footer-social {
+    justify-self:end!important;
+  }
+}
+@media screen and (max-width:360px) {
+  body.portfolio-entered > footer {
+    padding-inline:12px!important;
+    gap:12px!important;
+  }
+  body.portfolio-entered > footer .footer-contact a {
+    font-size:10px!important;
+  }
+}
