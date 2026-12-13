@@ -3564,3 +3564,81 @@ html body #about .about-grid > .about-visual .about-photo {
     z-index:3!important;
   }
 }
+
+
+/* ORBIT RING CONTAINMENT — keep both elliptical rings inside the hero artwork
+   on desktop, tablet and mobile; size against the artwork column, not viewport. */
+html body.portfolio-entered #home.hero .hero-art {
+  position:relative!important;
+  overflow:hidden!important;
+  min-width:0!important;
+}
+html body.portfolio-entered #home.hero .hero-art > .orbit {
+  display:block!important;
+  position:absolute!important;
+  box-sizing:border-box!important;
+  left:50%!important;
+  top:57%!important;
+  width:min(88%,430px)!important;
+  max-width:calc(100% - 16px)!important;
+  height:auto!important;
+  aspect-ratio:3.25!important;
+  margin:0!important;
+  transform:translate(-50%,-50%) rotate(-17deg)!important;
+  transform-origin:center!important;
+  z-index:2!important;
+  pointer-events:none!important;
+}
+html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+  width:min(76%,370px)!important;
+  max-width:calc(100% - 28px)!important;
+  aspect-ratio:3.75!important;
+  top:59%!important;
+  transform:translate(-50%,-50%) rotate(12deg)!important;
+  z-index:2!important;
+}
+@media screen and (max-width:980px) {
+  html body.portfolio-entered #home.hero .hero-art > .orbit {
+    width:min(88%,390px)!important;
+    max-width:calc(100% - 14px)!important;
+    top:60%!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+    width:min(78%,330px)!important;
+    max-width:calc(100% - 24px)!important;
+    top:62%!important;
+  }
+}
+@media screen and (max-width:760px) {
+  html body.portfolio-entered #home.hero .hero-art {
+    overflow:hidden!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .orbit {
+    display:block!important;
+    width:min(92%,340px)!important;
+    max-width:calc(100% - 18px)!important;
+    top:62%!important;
+    opacity:.82!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+    display:block!important;
+    width:min(82%,295px)!important;
+    max-width:calc(100% - 30px)!important;
+    top:64%!important;
+    opacity:.58!important;
+  }
+}
+@media screen and (max-width:430px) {
+  html body.portfolio-entered #home.hero .hero-art > .orbit {
+    width:min(90%,290px)!important;
+    max-width:calc(100% - 16px)!important;
+    top:61%!important;
+  }
+  html body.portfolio-entered #home.hero .hero-art > .orbit.orbit-b {
+    width:min(80%,250px)!important;
+    max-width:calc(100% - 26px)!important;
+    top:63%!important;
+  }
+}
