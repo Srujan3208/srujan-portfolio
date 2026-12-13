@@ -78,3 +78,51 @@ footer.site-footer .footer-top:hover{transform:translateY(-4px)!important;backgr
  footer.site-footer .footer-top{width:38px!important;height:38px!important;min-width:38px!important}
 }
 @media(prefers-reduced-motion:reduce){footer.site-footer *{transition:none!important}}
+
+/* FINAL OVERRIDE: beat the legacy single-strip footer rules in motion.css. */
+html body > footer.site-footer{
+ display:block!important;position:relative!important;float:none!important;clear:both!important;
+ width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0!important;padding:0 clamp(22px,6vw,88px)!important;
+ overflow:visible!important;visibility:visible!important;opacity:1!important;
+ box-sizing:border-box!important;
+ border-top:1px solid rgba(200,255,0,.2)!important;
+ background:radial-gradient(ellipse at 18% 0%,rgba(200,255,0,.055),transparent 40%),linear-gradient(180deg,#0a0d0b,#050706)!important;
+}
+html body > footer.site-footer > .footer-main{
+ display:grid!important;
+ grid-template-columns:minmax(210px,1fr) minmax(280px,1.2fr) auto!important;
+ grid-template-areas:"identity email social" "copyright copyright top"!important;
+ align-items:center!important;justify-content:stretch!important;
+ gap:24px 32px!important;width:100%!important;max-width:1320px!important;
+ min-height:0!important;height:auto!important;margin:0 auto!important;
+ padding:32px 0 24px!important;box-sizing:border-box!important;
+}
+html body > footer.site-footer .footer-identity{grid-area:identity!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;min-width:0!important;flex:none!important}
+html body > footer.site-footer .footer-identity .brand{font-size:18px!important;gap:10px!important}
+html body > footer.site-footer .footer-note{display:block!important;margin:0!important;color:#92968b!important;font-size:12px!important;line-height:1.6!important}
+html body > footer.site-footer .footer-email{grid-area:email!important;display:flex!important;flex:initial!important;align-items:center!important;width:100%!important;min-width:0!important;min-height:68px!important;padding:13px 16px!important;gap:13px!important;border:1px solid rgba(200,255,0,.25)!important;border-radius:14px!important;background:rgba(200,255,0,.035)!important;text-decoration:none!important;box-sizing:border-box!important}
+html body > footer.site-footer .footer-email-icon{display:grid!important;place-items:center!important;flex:0 0 36px!important;width:36px!important;height:36px!important;min-width:36px!important;border-radius:10px!important;background:rgba(200,255,0,.12)!important;color:#c8ff00!important;font-size:16px!important}
+html body > footer.site-footer .footer-email>span:nth-child(2){display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important}
+html body > footer.site-footer .footer-email small{display:block!important;font-size:9px!important;letter-spacing:1.3px!important;color:#a6aa98!important}
+html body > footer.site-footer .footer-email strong{display:block!important;font-size:13px!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important;color:#f3f4ee!important}
+html body > footer.site-footer .footer-arrow{display:block!important;margin-left:auto!important;color:#c8ff00!important;font-size:18px!important}
+html body > footer.site-footer .footer-social{grid-area:social!important;display:flex!important;flex:initial!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important}
+html body > footer.site-footer .footer-social a{display:grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:12px!important;background:rgba(255,255,255,.035)!important;color:#d9ded1!important;text-decoration:none!important;font-size:13px!important}
+html body > footer.site-footer .footer-copyright{grid-area:copyright!important;display:block!important;flex:initial!important;margin:0!important;padding-top:17px!important;border-top:1px solid rgba(255,255,255,.09)!important;color:#858b83!important;font:400 11px/1.4 'Inter',sans-serif!important;white-space:normal!important}
+html body > footer.site-footer .footer-top{grid-area:top!important;display:grid!important;place-items:center!important;justify-self:end!important;align-self:end!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;border:1px solid rgba(200,255,0,.35)!important;border-radius:50%!important;background:rgba(200,255,0,.07)!important;color:#c8ff00!important;text-decoration:none!important;font-size:21px!important}
+@media(max-width:900px){
+ html body > footer.site-footer{padding:0 22px!important}
+ html body > footer.site-footer > .footer-main{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"identity social" "email email" "copyright top"!important;gap:18px 14px!important;padding:26px 0 21px!important}
+ html body > footer.site-footer .footer-social{justify-content:flex-end!important}
+}
+@media(max-width:480px){
+ html body > footer.site-footer{padding:0 16px!important}
+ html body > footer.site-footer > .footer-main{gap:16px 10px!important;padding:22px 0 18px!important}
+ html body > footer.site-footer .footer-identity .brand{font-size:16px!important}
+ html body > footer.site-footer .footer-note{font-size:11px!important}
+ html body > footer.site-footer .footer-email{min-height:60px!important;padding:10px!important;gap:9px!important}
+ html body > footer.site-footer .footer-email strong{font-size:12px!important}
+ html body > footer.site-footer .footer-social a{flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
+ html body > footer.site-footer .footer-top{flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
+}
