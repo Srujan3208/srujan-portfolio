@@ -1957,3 +1957,71 @@ body.portfolio-entered > footer.site-footer .footer-top:hover { color:#eaff9a!im
   body.portfolio-entered > footer.site-footer .footer-email strong { font-size:10px!important; }
   body.portfolio-entered > footer.site-footer .footer-identity .brand { font-size:15px!important; }
 }
+
+
+/* FOOTER GRID OVERRIDE — reset legacy grid-area rules from previous footer layout */
+body.portfolio-entered > footer.site-footer {
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  grid-template-columns:none!important;
+  grid-template-areas:none!important;
+}
+body.portfolio-entered > footer.site-footer .footer-main {
+  align-self:stretch!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:none!important;
+  grid-template-columns:minmax(0,1.1fr) minmax(280px,1fr) auto!important;
+  grid-template-areas:"identity email social"!important;
+  grid-auto-flow:row!important;
+  justify-content:stretch!important;
+}
+body.portfolio-entered > footer.site-footer .footer-identity {
+  grid-area:identity!important;
+  justify-self:start!important;
+}
+body.portfolio-entered > footer.site-footer .footer-email {
+  grid-area:email!important;
+  justify-self:stretch!important;
+  width:100%!important;
+}
+body.portfolio-entered > footer.site-footer .footer-social {
+  grid-area:social!important;
+  justify-self:end!important;
+  align-self:center!important;
+}
+body.portfolio-entered > footer.site-footer .footer-bottom {
+  align-self:stretch!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:none!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  grid-template-areas:"copyright mantra top"!important;
+}
+body.portfolio-entered > footer.site-footer .footer-bottom > span:first-child {
+  grid-area:copyright!important;
+  justify-self:start!important;
+}
+body.portfolio-entered > footer.site-footer .footer-bottom .footer-mantra {
+  grid-area:mantra!important;
+  justify-self:center!important;
+}
+body.portfolio-entered > footer.site-footer .footer-bottom .footer-top {
+  grid-area:top!important;
+  justify-self:end!important;
+}
+@media screen and (max-width:760px) {
+  body.portfolio-entered > footer.site-footer .footer-main {
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"identity social" "email email"!important;
+  }
+  body.portfolio-entered > footer.site-footer .footer-identity { grid-area:identity!important; }
+  body.portfolio-entered > footer.site-footer .footer-email { grid-area:email!important; }
+  body.portfolio-entered > footer.site-footer .footer-social { grid-area:social!important; }
+  body.portfolio-entered > footer.site-footer .footer-bottom {
+    grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"copyright top"!important;
+  }
+  body.portfolio-entered > footer.site-footer .footer-bottom > span:first-child { grid-area:copyright!important; }
+  body.portfolio-entered > footer.site-footer .footer-bottom .footer-top { grid-area:top!important; }
+}
