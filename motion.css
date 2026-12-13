@@ -3291,3 +3291,113 @@ html body #about .about-grid > .about-visual .about-photo {
     min-width:30px!important;flex-basis:30px!important;
   }
 }
+
+
+/* Final mobile header order: brand → navigation → theme control.
+   Fixes legacy grid-column rules that inserted the theme control beside the logo. */
+@media screen and (max-width:980px) {
+  html.android-mobile-layout body.portfolio-entered header.topbar,
+  body.portfolio-entered header.topbar {
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:clamp(12px,2.2vw,22px)!important;
+    padding-inline:clamp(10px,2.4vw,22px)!important;
+    overflow:hidden!important;
+  }
+  html.android-mobile-layout body.portfolio-entered header.topbar .brand,
+  body.portfolio-entered header.topbar .brand {
+    order:1!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    margin:0!important;
+  }
+  html.android-mobile-layout body.portfolio-entered header.topbar nav.nav,
+  body.portfolio-entered header.topbar nav.nav {
+    order:2!important;
+    position:static!important;
+    transform:none!important;
+    display:flex!important;
+    flex:1 1 0!important;
+    min-width:0!important;
+    width:auto!important;
+    max-width:none!important;
+    height:100%!important;
+    margin:0!important;
+    padding:0 clamp(4px,1vw,12px)!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:space-evenly!important;
+    gap:clamp(9px,1.5vw,17px)!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    white-space:nowrap!important;
+    scrollbar-width:none!important;
+  }
+  html.android-mobile-layout body.portfolio-entered header.topbar nav.nav::-webkit-scrollbar,
+  body.portfolio-entered header.topbar nav.nav::-webkit-scrollbar {display:none!important;}
+  html.android-mobile-layout body.portfolio-entered header.topbar nav.nav a,
+  body.portfolio-entered header.topbar nav.nav a {
+    flex:0 0 auto!important;
+    min-width:max-content!important;
+    padding:9px 1px!important;
+    font-size:clamp(8px,1.15vw,10px)!important;
+    white-space:nowrap!important;
+  }
+  html.android-mobile-layout body.portfolio-entered header.topbar .top-actions,
+  body.portfolio-entered header.topbar .top-actions {
+    order:3!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    margin:0 0 0 auto!important;
+    padding:0 0 0 clamp(8px,1.5vw,14px)!important;
+    border-left:1px solid rgba(200,255,0,.2)!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+  }
+  html.android-mobile-layout body.portfolio-entered header.topbar #themeToggle,
+  body.portfolio-entered header.topbar #themeToggle {
+    display:grid!important;
+    order:1!important;
+    flex:0 0 32px!important;
+    width:32px!important;
+    height:32px!important;
+    min-width:32px!important;
+    min-height:32px!important;
+    margin:0!important;
+    padding:0!important;
+    place-items:center!important;
+    font-size:15px!important;
+  }
+  html.android-mobile-layout body.portfolio-entered header.topbar .menu-btn,
+  body.portfolio-entered header.topbar .menu-btn {display:none!important;}
+}
+@media screen and (max-width:430px) {
+  html.android-mobile-layout body.portfolio-entered header.topbar,
+  body.portfolio-entered header.topbar {
+    gap:8px!important;
+    padding-inline:7px!important;
+  }
+  html.android-mobile-layout body.portfolio-entered header.topbar .brand,
+  body.portfolio-entered header.topbar .brand {gap:4px!important;}
+  html.android-mobile-layout body.portfolio-entered header.topbar .brand>span:nth-child(2),
+  body.portfolio-entered header.topbar .brand>span:nth-child(2) {display:inline!important;font-size:9px!important;}
+  html.android-mobile-layout body.portfolio-entered header.topbar nav.nav,
+  body.portfolio-entered header.topbar nav.nav {
+    justify-content:flex-start!important;
+    gap:clamp(8px,2.3vw,11px)!important;
+    padding-inline:2px!important;
+  }
+  html.android-mobile-layout body.portfolio-entered header.topbar nav.nav a,
+  body.portfolio-entered header.topbar nav.nav a {font-size:7.5px!important;}
+  html.android-mobile-layout body.portfolio-entered header.topbar .top-actions,
+  body.portfolio-entered header.topbar .top-actions {padding-left:6px!important;}
+  html.android-mobile-layout body.portfolio-entered header.topbar #themeToggle,
+  body.portfolio-entered header.topbar #themeToggle {
+    flex-basis:27px!important;width:27px!important;height:27px!important;min-width:27px!important;
+  }
+}
