@@ -2736,3 +2736,44 @@ body.portfolio-locked>.topbar,body.portfolio-locked>main,body.portfolio-locked>f
 @keyframes universe-twinkle{0%,100%{opacity:.35;transform:scale(.65)}50%{opacity:1;transform:scale(1.25)}}
 @keyframes universe-drift{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#site-loader:before,#site-loader .universe-backdrop i{animation:none!important}}
+
+
+/* AUTHENTIC NASA SPACE PHOTOGRAPH BACKDROP — WISE Rosette Nebula */
+body{
+ background-color:#02040b!important;
+ background-image:linear-gradient(180deg,rgba(2,5,15,.58),rgba(2,5,15,.72)),url("https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014866/RosetteNebula_WISE_desktop.png")!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important;
+}
+body:before{
+ content:""!important;position:fixed!important;inset:0!important;z-index:-2!important;pointer-events:none!important;
+ background-image:linear-gradient(180deg,rgba(2,5,15,.52),rgba(2,5,15,.7)),url("https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014866/RosetteNebula_WISE_desktop.png")!important;
+ background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;opacity:1!important;
+}
+#site-loader{
+ background:#02040b!important;isolation:isolate!important;
+}
+#site-loader:before{
+ content:""!important;position:absolute!important;inset:-2%!important;z-index:-1!important;border-radius:0!important;filter:none!important;
+ background-image:linear-gradient(180deg,rgba(2,5,15,.42),rgba(2,5,15,.66)),url("https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014866/RosetteNebula_WISE_desktop.png")!important;
+ background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+ animation:real-nebula-drift 42s ease-in-out infinite alternate!important;
+}
+#site-loader:after{
+ inset:0!important;z-index:0!important;border-radius:0!important;filter:none!important;
+ background:radial-gradient(ellipse at 50% 50%,rgba(2,8,24,.08),rgba(1,3,10,.42) 82%)!important;
+ background-image:radial-gradient(ellipse at 50% 50%,rgba(2,8,24,.08),rgba(1,3,10,.42) 82%)!important;
+}
+#site-loader .universe-backdrop{z-index:1!important}
+#site-loader .loader-inner{z-index:2!important}
+@keyframes real-nebula-drift{from{transform:scale(1)}to{transform:scale(1.075)}}
+@media(max-width:760px){
+ body:before{
+  background-image:linear-gradient(180deg,rgba(2,5,15,.48),rgba(2,5,15,.66)),url("https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014866/RosetteNebula_WISE_mobile.png")!important;
+  background-position:center center!important;background-size:cover!important;
+ }
+ #site-loader:before{
+  background-image:linear-gradient(180deg,rgba(2,5,15,.38),rgba(2,5,15,.58)),url("https://svs.gsfc.nasa.gov/vis/a010000/a014800/a014866/RosetteNebula_WISE_mobile.png")!important;
+  background-position:center center!important;background-size:cover!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){#site-loader:before{animation:none!important}}
