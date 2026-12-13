@@ -257,4 +257,71 @@ html body.portfolio-entered>main#main-content{
  height:auto!important;min-height:0!important;max-height:none!important;
  overflow:visible!important;overscroll-behavior:initial!important;
 }
+</style><style id="footer-single-row-hard-fix-v2">
+/* Footer is one compact horizontal end bar at every viewport width. */
+html body footer.site-footer,
+html body>footer.site-footer{
+ display:block!important;position:relative!important;float:none!important;clear:both!important;
+ width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0!important;padding:0 clamp(10px,3vw,42px)!important;overflow:hidden!important;
+ box-sizing:border-box!important;border-top:1px solid rgba(200,255,0,.22)!important;
+ background:#070a08!important;
+}
+html body footer.site-footer>.footer-main{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:space-between!important;
+ gap:clamp(7px,1.5vw,20px)!important;
+ width:100%!important;max-width:1440px!important;min-width:0!important;
+ height:66px!important;min-height:66px!important;max-height:66px!important;
+ margin:0 auto!important;padding:8px 0!important;box-sizing:border-box!important;
+}
+html body footer.site-footer .footer-identity{
+ display:flex!important;flex:0 1 auto!important;flex-direction:row!important;
+ align-items:center!important;gap:0!important;min-width:0!important;white-space:nowrap!important;
+}
+html body footer.site-footer .footer-identity .brand{font-size:14px!important;white-space:nowrap!important}
+html body footer.site-footer .footer-note,
+html body footer.site-footer .footer-email small{display:none!important}
+html body footer.site-footer .footer-email{
+ display:flex!important;flex:0 1 310px!important;align-items:center!important;
+ width:auto!important;min-width:0!important;min-height:34px!important;
+ gap:7px!important;padding:5px 9px!important;margin:0!important;
+ white-space:nowrap!important;overflow:hidden!important;box-sizing:border-box!important;
+ border:1px solid rgba(200,255,0,.2)!important;border-radius:8px!important;
+ background:rgba(200,255,0,.035)!important;text-decoration:none!important;
+}
+html body footer.site-footer .footer-email-icon{display:grid!important;flex:0 0 22px!important;width:22px!important;height:22px!important;font-size:11px!important}
+html body footer.site-footer .footer-email>span:nth-child(2){display:block!important;min-width:0!important;overflow:hidden!important}
+html body footer.site-footer .footer-email strong{display:block!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body footer.site-footer .footer-arrow{display:none!important}
+html body footer.site-footer .footer-social{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;gap:6px!important;margin:0!important}
+html body footer.site-footer .footer-social a{
+ display:grid!important;flex:0 0 29px!important;place-items:center!important;
+ width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;
+ border-radius:8px!important;font-size:10px!important;
+}
+html body footer.site-footer .footer-copyright{
+ display:block!important;flex:0 0 auto!important;margin:0!important;padding:0!important;
+ border:0!important;white-space:nowrap!important;font-size:10px!important;line-height:1!important;
+}
+html body footer.site-footer .footer-top{
+ display:grid!important;flex:0 0 29px!important;place-items:center!important;
+ width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;
+ margin:0!important;border-radius:50%!important;font-size:16px!important;
+}
+@media(max-width:620px){
+ html body footer.site-footer,html body>footer.site-footer{padding:0 8px!important}
+ html body footer.site-footer>.footer-main{height:56px!important;min-height:56px!important;max-height:56px!important;gap:6px!important}
+ html body footer.site-footer .footer-identity .brand{font-size:12px!important}
+ html body footer.site-footer .footer-email{flex:1 1 auto!important;padding:4px 6px!important;min-height:30px!important}
+ html body footer.site-footer .footer-email-icon{display:none!important}
+ html body footer.site-footer .footer-email strong{font-size:9px!important}
+ html body footer.site-footer .footer-social{gap:3px!important}
+ html body footer.site-footer .footer-social a{flex-basis:24px!important;width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important}
+ html body footer.site-footer .footer-copyright{font-size:8px!important}
+ html body footer.site-footer .footer-top{flex-basis:24px!important;width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important}
+}
+@media(max-width:370px){
+ html body footer.site-footer .footer-copyright{display:none!important}
+}
 </style></body></html>
