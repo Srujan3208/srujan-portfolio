@@ -55,7 +55,7 @@ The deployed site is a static web application built with HTML, CSS and JavaScrip
 - **Portfolio:** https://srujan-portfolio-dun.vercel.app/
 - **Profile:** https://srujan-portfolio-dun.vercel.app/srujan/
 - **GitHub:** https://github.com/Srujan3208
-- **LinkedIn:** https://www.linkedin.com/in/srujan-206292391/
+- **LinkedIn:** https://www.linkedin.com/in/srujan3208
 
 ## Run locally
 
@@ -71,4 +71,4 @@ This repository is a static website. Clone the repository and serve the project 
 
 ## Author
 
-**Srujan** · [GitHub](https://github.com/Srujan3208) · [LinkedIn](https://www.linkedin.com/in/srujan-206292391/)
+**Srujan** · [GitHub](https://github.com/Srujan3208) · [LinkedIn](https://www.linkedin.com/in/srujan3208)
